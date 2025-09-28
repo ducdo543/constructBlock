@@ -11,6 +11,9 @@ public class RayOfPointer : MonoBehaviour
         Left,
         Right
     }
+
+    [SerializeField] private GameObject realObject;
+
     [SerializeField] private Direction direction;
 
     [SerializeField] private LayerMask layerMask;
@@ -45,6 +48,14 @@ public class RayOfPointer : MonoBehaviour
 
     public bool CheckHit()
     {
+        if (realObject != null)
+        {
+            if (!realObject.GetComponent<Renderer>().enabled)
+            {
+                return false;
+            }
+        }
+
         bool isHit = Physics.BoxCast(transform.position - offset, halfExtents, dir, out RaycastHit hitInfo, Quaternion.identity, rayDistance, layerMask);
         return isHit;
     }

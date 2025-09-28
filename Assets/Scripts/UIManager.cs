@@ -5,6 +5,7 @@ using UnityEngine;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject winUI;
+    [SerializeField] private GameObject loseUI;
     public static UIManager Instance;
     void Awake()
     {
@@ -22,5 +23,10 @@ public class UIManager : MonoBehaviour
     public void CallWinUI()
     {
         winUI.SetActive(true);
+    }
+
+    public void CallLoseUI()
+    {
+        loseUI.SetActive(true);
     }
 }
