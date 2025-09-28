@@ -6,6 +6,9 @@ public class CheckWinManager : MonoBehaviour
 {
     public static CheckWinManager Instance { get; private set; }
 
+    private List<RayOfPointer> rayOfPointerList = new List<RayOfPointer>();
+
+
     private bool isWin = true;
     void Awake()
     {
@@ -19,9 +22,22 @@ public class CheckWinManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void LateUpdate()
+    
+    private void LateUpdate()
     {
+        
+        foreach (RayOfPointer pointer in rayOfPointerList)
+        {
+            
+            if (!pointer.CheckHit())
+            {
+                isWin = false;
+                break;
+            }
+        }
+
+
+        // After checking, determine win status
         if (isWin)
         {
             Time.timeScale = 0f;
@@ -33,8 +49,9 @@ public class CheckWinManager : MonoBehaviour
         }
     }
 
-    public void NoWin()
+
+    public void PointerRegistry(RayOfPointer pointer)
     {
-        isWin = false;
+        rayOfPointerList.Add(pointer);
     }    
 }

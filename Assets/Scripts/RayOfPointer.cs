@@ -13,24 +13,40 @@ public class RayOfPointer : MonoBehaviour
     }
     [SerializeField] private Direction direction;
 
-    [SerializeField] private Collider colliderTarget;
+    [SerializeField] private LayerMask layerMask;
 
-    [SerializeField] private float rayDistance;
+    [SerializeField][Min(0.05f)] private float rayDistance;
 
+    private float offSetX = 0f;
+    private float offSetY = 0f;
+    private Vector3 halfExtents;
+    private Vector3 dir;
+    private Vector3 offset;
 
-    void Update()
+    private bool isRegistered = false;
+
+    private void Awake()
     {
-        Vector3 dir = GetDirection(direction);
-        bool isHit = Physics.Raycast(transform.position, dir, out RaycastHit hitInfo, rayDistance);
+        GetOffSet();
 
-        if ((!isHit) || (hitInfo.collider != colliderTarget))
+        halfExtents = new Vector3(0.00001f, 0.00001f, 1f);
+        dir = GetDirection(direction);
+        offset = new Vector3(offSetX, offSetY, 0f);
+    }
+
+    private void Update()
+    {
+        if (!isRegistered)
         {
-            CheckWinManager.Instance.NoWin();
+            CheckWinManager.Instance.PointerRegistry(this);
+            isRegistered = true;
         }
-        //if ((isHit) && (hitInfo.collider == colliderTarget))
-        //{
-        //    Debug.Log("Hit " + colliderTarget.name);
-        //}
+    }
+
+    public bool CheckHit()
+    {
+        bool isHit = Physics.BoxCast(transform.position - offset, halfExtents, dir, out RaycastHit hitInfo, Quaternion.identity, rayDistance, layerMask);
+        return isHit;
     }
 
     private Vector3 GetDirection(Direction _direction)
@@ -38,23 +54,61 @@ public class RayOfPointer : MonoBehaviour
         switch(_direction)
         {
             case Direction.Up:
-                return transform.up;
+                return Vector3.up;
             case Direction.Down:
-                return -transform.up;
+                return Vector3.down;
             case Direction.Left:
-                return -transform.right;
+                return Vector3.left;
             case Direction.Right:
-                return transform.right;
+                return Vector3.right;
             default:                 
                 return Vector3.zero;
         }
     }    
 
+    private void GetOffSet()
+    {
+        if (direction == Direction.Up)
+        {
+            offSetY = 0.02f;
+        }
+        else if (direction == Direction.Down)
+        {
+            offSetY = -0.02f;
+        }
+        else if (direction == Direction.Left)
+        {
+            offSetX = -0.02f;
+        }
+        else if (direction == Direction.Right)
+        {
+            offSetX = 0.02f;
+        }
+    }
+
+
     private void OnDrawGizmos()
     {
-        Vector3 dir = GetDirection(direction);
+        Vector3 start = transform.position - offset;
+        Vector3 end = start + dir * rayDistance;
+
+        // 
         Gizmos.color = Color.red;
-        Gizmos.DrawRay(transform.position, dir * rayDistance);
+
+        // 
+        Matrix4x4 oldMatrix = Gizmos.matrix;
+        Gizmos.matrix = Matrix4x4.TRS(start, Quaternion.identity, Vector3.one);
+        Gizmos.DrawWireCube(Vector3.zero, halfExtents * 2f);
+
+        // 
+        Gizmos.matrix = Matrix4x4.TRS(end, Quaternion.identity, Vector3.one);
+        Gizmos.DrawWireCube(Vector3.zero, halfExtents * 2f);
+
+        // 
+        Gizmos.matrix = oldMatrix;
+        Gizmos.DrawLine(start, end);
+
+        Gizmos.color = Color.white;
     }
 
 }
