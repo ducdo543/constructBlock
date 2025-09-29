@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CheckWinManager : MonoBehaviour
 {
@@ -10,7 +11,7 @@ public class CheckWinManager : MonoBehaviour
     private List<RealObject> realObjectList = new List<RealObject>();
 
     private bool isWin = true;
-    private bool isLose = false;
+    private bool isLose = true;
     void Awake()
     {
         if (Instance == null)
@@ -43,6 +44,9 @@ public class CheckWinManager : MonoBehaviour
         {
             Time.timeScale = 0f;
             UIManager.Instance.CallWinUI();
+
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+            Time.timeScale = 1f;
             return;
         }
         else
@@ -50,24 +54,41 @@ public class CheckWinManager : MonoBehaviour
             isWin = true;
         }
 
+
+        // Check lose condition
         foreach (RealObject realObject in realObjectList)
         {
-            if (!realObject.CheckStop())
+            if (realObject.IsDisposable() && realObject.OutOfCamera())
+                continue;
+
+            if (!realObject.CheckStopAfterRender())
             {
-                return;
+                isLose = false;
+                break;
             }
         }
-        isLose = true;
+
+        foreach (RealObject realObject in realObjectList)
+        {
+            if (!realObject.IsDisposable() && realObject.OutOfCamera())
+            {
+                isLose = true;
+                break;
+            }
+        }
+
 
         if (isLose)
         {
             Time.timeScale = 0f;
             UIManager.Instance.CallLoseUI();
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            Time.timeScale = 1f;
             return;
         }
         else
         {
-            isLose = false;
+            isLose = true;
         }
     }
 

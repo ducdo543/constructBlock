@@ -10,6 +10,11 @@ public class RealObject : MonoBehaviour
 
     private bool isRegistered = false;
 
+    private float checkIntervalStop = 0.2f;
+    private bool checkedStopped = false;
+
+    [SerializeField] private bool disposable = false;
+
     void Awake()
     {
         objectRenderer = GetComponent<Renderer>();
@@ -30,6 +35,24 @@ public class RealObject : MonoBehaviour
             CheckWinManager.Instance.RealObjectRegistry(this);
             isRegistered = true;
         }
+
+        // Check if the object has stopped moving at regular intervals
+        if (objectRenderer.enabled)
+        {
+            if (objectRigidbody.velocity == Vector3.zero)
+            {
+                checkIntervalStop -= Time.deltaTime;
+                if (checkIntervalStop <= 0f)
+                {
+                    checkedStopped = true;
+                }
+            }
+        }
+        if (objectRigidbody.velocity != Vector3.zero)
+        {
+            checkIntervalStop = 0.5f; // reset the interval if the object is moving
+            checkedStopped = false;
+        }
     }
 
     public void EnableObject()
@@ -41,15 +64,22 @@ public class RealObject : MonoBehaviour
         objectRigidbody.isKinematic = false;
     }
 
-    public bool CheckStop()
+    public bool CheckStopAfterRender()
     {
-        if (objectRenderer.enabled)
+        return checkedStopped;
+    }    
+
+    public bool IsDisposable()
+    {
+        return disposable;
+    }
+
+    public bool OutOfCamera()
+    {
+        if (transform.position.y < -6f)
         {
-            if (objectRigidbody.velocity == Vector3.zero)
-            {
-                return true;
-            }
+            return true;
         }
         return false;
-    }    
+    }
 }
