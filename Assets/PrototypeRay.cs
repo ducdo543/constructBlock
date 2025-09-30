@@ -1,0 +1,181 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+
+[System.Serializable]
+public class PairOfPointer
+{
+    public List<Transform> pointers;
+}
+
+public class PrototypeRay : MonoBehaviour
+{
+    [SerializeField] private List<PairOfPointer> listOfPairs = new List<PairOfPointer>();
+
+    public enum Direction
+    {
+        Up,
+        Down,
+        Left,
+        Right
+    }
+
+    [SerializeField] private Direction direction;
+
+    [SerializeField] private LayerMask layerMask;
+
+    [SerializeField][Min(0.05f)] private float rayDistance;
+
+    private float offSetX = 0f;
+    private float offSetY = 0f;
+    private Vector3 halfExtents;
+    private Vector3 dir;
+    private Vector3 offset;
+    private bool winnable = false;
+
+    private void Awake()
+    {
+        GetOffSet();
+
+        halfExtents = new Vector3(0.00001f, 0.00001f, 1f);
+        dir = GetDirection(direction);
+        offset = new Vector3(offSetX, offSetY, 0f);
+    }
+
+    private void Update()
+    {
+        bool isHit = false;
+        foreach (PairOfPointer eachPair in listOfPairs)
+        {
+            if (eachPair.pointers.Count == 1)
+            { 
+                isHit = CheckHitOnePointer(eachPair.pointers[0]);
+            }
+            else if (eachPair.pointers.Count == 2)
+            {
+                isHit = CheckHitTenPointer(eachPair.pointers[0], eachPair.pointers[1]);
+            }
+
+            if (isHit)
+            {
+                winnable = true;
+                break;
+            }
+        }
+    }
+
+    private bool CheckHitOnePointer(Transform pointer)
+    {
+        bool isHit = Physics.BoxCast(pointer.position - offset, halfExtents, dir, out RaycastHit hitInfo, Quaternion.identity, rayDistance, layerMask);
+        return isHit;
+    }
+
+    private bool CheckHitTenPointer(Transform pointer1, Transform pointer2)
+    {
+        int count = 0;
+        // create 10 pointers between pointer1 and pointer2
+        for (int i = 0; i < 10; i++)
+        {
+            Vector3 pos = Vector3.Lerp(pointer1.position, pointer2.position, i / 10f);
+            bool isDetect = Physics.BoxCast(pos - offset, halfExtents, dir, out RaycastHit hitInfo, Quaternion.identity, rayDistance, layerMask);
+            if (isDetect)
+            {
+                count++;
+            }
+            if (count == 2)
+            {
+                return true;
+            }
+        }
+
+
+        return false;
+    }
+
+    public bool IsWinnable()
+    {
+        return winnable;
+    }
+
+
+    private Vector3 GetDirection(Direction _direction)
+    {
+        switch (_direction)
+        {
+            case Direction.Up:
+                return Vector3.up;
+            case Direction.Down:
+                return Vector3.down;
+            case Direction.Left:
+                return Vector3.left;
+            case Direction.Right:
+                return Vector3.right;
+            default:
+                return Vector3.zero;
+        }
+    }
+
+    private void GetOffSet()
+    {
+        if (direction == Direction.Up)
+        {
+            offSetY = 0.02f;
+        }
+        else if (direction == Direction.Down)
+        {
+            offSetY = -0.02f;
+        }
+        else if (direction == Direction.Left)
+        {
+            offSetX = -0.02f;
+        }
+        else if (direction == Direction.Right)
+        {
+            offSetX = 0.02f;
+        }
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (listOfPairs == null) return;
+
+        foreach (var eachPair in listOfPairs)
+        {
+            if (eachPair.pointers == null || eachPair.pointers.Count == 0)
+                continue;
+
+            // Một pointer → chỉ vẽ 1 boxcast
+            if (eachPair.pointers.Count == 1)
+            {
+                DrawBoxCast(eachPair.pointers[0].position);
+            }
+            // Hai pointer → vẽ nhiều boxcast dọc theo đoạn nối
+            else if (eachPair.pointers.Count == 2)
+            {
+                Transform p1 = eachPair.pointers[0];
+                Transform p2 = eachPair.pointers[1];
+                if (p1 == null || p2 == null) continue;
+
+                for (int i = 0; i <= 10; i++)
+                {
+                    Vector3 pos = Vector3.Lerp(p1.position, p2.position, i / 10f);
+                    DrawBoxCast(pos);
+                }
+            }
+        }
+    }
+
+    private void DrawBoxCast(Vector3 pos)
+    {
+        Vector3 origin = pos - offset;
+
+        // Vẽ ray
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(origin, origin + dir * rayDistance);
+
+        // Vẽ box (phải reset matrix cho mỗi box)
+        Gizmos.matrix = Matrix4x4.identity;
+        Gizmos.DrawWireCube(origin, halfExtents * 2);
+    }
+}
