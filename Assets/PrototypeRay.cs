@@ -32,12 +32,13 @@ public class PrototypeRay : MonoBehaviour
     private Vector3 halfExtents;
     private Vector3 dir;
     private Vector3 offset;
-    private bool winnable = false;
+    private bool winnable = true;
 
-    private void Awake()
+    private bool isRegistered = false;
+
+    private void OnValidate()
     {
         GetOffSet();
-
         halfExtents = new Vector3(0.00001f, 0.00001f, 1f);
         dir = GetDirection(direction);
         offset = new Vector3(offSetX, offSetY, 0f);
@@ -45,6 +46,12 @@ public class PrototypeRay : MonoBehaviour
 
     private void Update()
     {
+        if (!isRegistered)
+        {
+            CheckWinManager.Instance.PrototypeRayRegistry(this);
+            isRegistered = true;
+        }
+
         bool isHit = false;
         foreach (PairOfPointer eachPair in listOfPairs)
         {
@@ -57,7 +64,11 @@ public class PrototypeRay : MonoBehaviour
                 isHit = CheckHitTenPointer(eachPair.pointers[0], eachPair.pointers[1]);
             }
 
-            if (isHit)
+            if (!isHit)
+            {
+                winnable = false;
+            }
+            else
             {
                 winnable = true;
                 break;

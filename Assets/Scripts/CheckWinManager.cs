@@ -7,8 +7,9 @@ public class CheckWinManager : MonoBehaviour
 {
     public static CheckWinManager Instance { get; private set; }
 
-    private List<RayOfPointer> rayOfPointerList = new List<RayOfPointer>();
+   
     private List<RealObject> realObjectList = new List<RealObject>();
+    private List<PrototypeRay> prototypeRayList = new List<PrototypeRay>();
 
     private bool isWin = true;
     private bool isLose = true;
@@ -28,10 +29,25 @@ public class CheckWinManager : MonoBehaviour
     private void LateUpdate()
     {
 
-        foreach (RayOfPointer pointer in rayOfPointerList)
+        //foreach (RealObject obj in realObjectList)
+        //{
+        //    if (obj.IsDisposable())
+        //    {
+        //        continue;
+        //    }
+        //    if (!obj.GetComponent<PrototypeRay>().IsWinnable())
+        //    {
+
+
+        //        isWin = false;
+        //        break;
+        //    }
+        //}
+
+        // Check win condition
+        foreach (PrototypeRay prototypeRay in prototypeRayList)
         {
-            
-            if (!pointer.CheckHit())
+            if (!prototypeRay.IsWinnable())
             {
                 isWin = false;
                 break;
@@ -93,11 +109,10 @@ public class CheckWinManager : MonoBehaviour
     }
 
 
-    public void PointerRegistry(RayOfPointer pointer)
+    public void PrototypeRayRegistry(PrototypeRay prototypeRay)
     {
-        rayOfPointerList.Add(pointer);
-    }    
-
+        prototypeRayList.Add(prototypeRay);
+    }
     public void RealObjectRegistry(RealObject realObject)
     {
         realObjectList.Add(realObject);
