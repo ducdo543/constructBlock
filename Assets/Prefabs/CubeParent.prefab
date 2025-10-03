@@ -96,7 +96,7 @@ MonoBehaviour:
   layerMask:
     serializedVersion: 2
     m_Bits: 256
-  rayDistance: 0.05
+  rayDistance: 0.03
 --- !u!1 &4450040735093105812
 GameObject:
   m_ObjectHideFlags: 0

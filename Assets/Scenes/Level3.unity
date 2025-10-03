@@ -988,6 +988,11 @@ PrefabInstance:
       propertyPath: m_TranslationOffset.z
       value: 0.65035796
       objectReference: {fileID: 0}
+    - target: {fileID: 8293561918938740353, guid: 03a0dff42ef354e4a9c1289c2242dcae,
+        type: 3}
+      propertyPath: listOfPairs.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9016985500179749223, guid: 03a0dff42ef354e4a9c1289c2242dcae,
         type: 3}
       propertyPath: hightlightMaterial

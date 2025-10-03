@@ -25,7 +25,7 @@ public class PrototypeRay : MonoBehaviour
 
     [SerializeField] private LayerMask layerMask;
 
-    [SerializeField][Min(0.05f)] private float rayDistance;
+    [SerializeField][Min(0.03f)] private float rayDistance;
 
     private float offSetX = 0f;
     private float offSetY = 0f;
@@ -61,7 +61,7 @@ public class PrototypeRay : MonoBehaviour
             }
             else if (eachPair.pointers.Count == 2)
             {
-                isHit = CheckHitTenPointer(eachPair.pointers[0], eachPair.pointers[1]);
+                isHit = CheckHitFivePointer(eachPair.pointers[0], eachPair.pointers[1]);
             }
 
             if (!isHit)
@@ -82,13 +82,13 @@ public class PrototypeRay : MonoBehaviour
         return isHit;
     }
 
-    private bool CheckHitTenPointer(Transform pointer1, Transform pointer2)
+    private bool CheckHitFivePointer(Transform pointer1, Transform pointer2)
     {
         int count = 0;
         // create 10 pointers between pointer1 and pointer2
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 5; i++)
         {
-            Vector3 pos = Vector3.Lerp(pointer1.position, pointer2.position, i / 10f);
+            Vector3 pos = Vector3.Lerp(pointer1.position, pointer2.position, i / 4f);
             bool isDetect = Physics.BoxCast(pos - offset, halfExtents, dir, out RaycastHit hitInfo, Quaternion.identity, rayDistance, layerMask);
             if (isDetect)
             {
@@ -168,9 +168,9 @@ public class PrototypeRay : MonoBehaviour
                 Transform p2 = eachPair.pointers[1];
                 if (p1 == null || p2 == null) continue;
 
-                for (int i = 0; i <= 10; i++)
+                for (int i = 0; i < 5; i++)
                 {
-                    Vector3 pos = Vector3.Lerp(p1.position, p2.position, i / 10f);
+                    Vector3 pos = Vector3.Lerp(p1.position, p2.position, i / 4f);
                     DrawBoxCast(pos);
                 }
             }

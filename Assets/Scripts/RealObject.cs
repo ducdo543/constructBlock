@@ -27,6 +27,11 @@ public class RealObject : MonoBehaviour
         objectRigidbody.isKinematic = true;
     }
 
+    void Start()
+    {
+        objectRigidbody.sleepThreshold = 0f;
+    }
+
     // Update is called once per frame
     void Update()
     {
