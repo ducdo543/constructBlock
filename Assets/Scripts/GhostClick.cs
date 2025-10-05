@@ -7,9 +7,9 @@ public class GhostClick : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private GameObject realObject;
 
-    private void Awake()
+    private void Start()
     {
-
+        realObject.GetComponent<RealObject>().DisableObject();
     }
     public void OnPointerClick(PointerEventData eventData)
     {

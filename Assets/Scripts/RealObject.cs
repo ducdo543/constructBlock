@@ -21,10 +21,6 @@ public class RealObject : MonoBehaviour
         objectCollider = GetComponent<Collider>();
         objectRigidbody = GetComponent<Rigidbody>();
 
-        // disable the real object at the start
-        objectRenderer.enabled = false;
-        objectCollider.enabled = false;
-        objectRigidbody.isKinematic = true;
     }
 
     void Start()
@@ -60,6 +56,13 @@ public class RealObject : MonoBehaviour
         }
     }
 
+    public void DisableObject()
+    {
+        // disable the real object at the start if have ghost object
+        objectRenderer.enabled = false;
+        objectCollider.enabled = false;
+        objectRigidbody.isKinematic = true;
+    }
     public void EnableObject()
     {
         // enable the real object when called
