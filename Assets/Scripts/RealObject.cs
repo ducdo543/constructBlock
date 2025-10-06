@@ -40,7 +40,7 @@ public class RealObject : MonoBehaviour
         // Check if the object has stopped moving at regular intervals
         if (objectRenderer.enabled)
         {
-            if (objectRigidbody.velocity == Vector3.zero)
+            if (objectRigidbody.velocity.sqrMagnitude < 0.001f)
             {
                 checkIntervalStop -= Time.deltaTime;
                 if (checkIntervalStop <= 0f)
@@ -49,8 +49,9 @@ public class RealObject : MonoBehaviour
                 }
             }
         }
-        if (objectRigidbody.velocity != Vector3.zero)
+        if (objectRigidbody.velocity.sqrMagnitude >= 0.001f)
         {
+            
             checkIntervalStop = 0.5f; // reset the interval if the object is moving
             checkedStopped = false;
         }

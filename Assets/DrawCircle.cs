@@ -4,16 +4,17 @@ using UnityEngine;
 
 public class DrawCircle : MonoBehaviour
 {
+    [SerializeField] private Transform objectTransform;
     public float radius = 2f;
     public int segments = 100;
-    [SerializeField] LineRenderer line;
+    private LineRenderer line;
     private Vector3 originPos;
-    
+
     void Awake()
     {
-        originPos = transform.position;
+        originPos = objectTransform.position;
 
-        line.material.color = Color.green;
+        line = GetComponent<LineRenderer>();
         line.useWorldSpace = true;
 
         line.positionCount = segments + 1;
@@ -26,6 +27,11 @@ public class DrawCircle : MonoBehaviour
             line.SetPosition(i, new Vector3(x, y, originPos.z));
         }
 
+    }
+
+    public void OnDisable()
+    {
+        line.enabled = false;
     }
 
 }
