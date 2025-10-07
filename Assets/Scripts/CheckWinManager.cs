@@ -72,28 +72,28 @@ public class CheckWinManager : MonoBehaviour
 
 
         // Check lose condition
-        foreach (RealObject realObject in realObjectList)
-        {
-            if (realObject.IsDisposable() && realObject.OutOfCamera())
-                continue;
+        //foreach (RealObject realObject in realObjectList)
+        //{
+        //    if (realObject.IsDisposable() && realObject.OutOfCamera())
+        //        continue;
 
-            if (!realObject.CheckStopAfterRender())
-            {
-                isLose = false;
-                break;
-            }
-        }
+        //    if (!realObject.CheckStopAfterRender())
+        //    {
+        //        isLose = false;
+        //        break;
+        //    }
+        //}
 
-        foreach (RealObject realObject in realObjectList)
-        {
-            if (!realObject.IsDisposable() && realObject.OutOfCamera())
-            {
-                isLose = true;
-                break;
-            }
-        }
+        //foreach (RealObject realObject in realObjectList)
+        //{
+        //    if (!realObject.IsDisposable() && realObject.OutOfCamera())
+        //    {
+        //        isLose = true;
+        //        break;
+        //    }
+        //}
 
-
+        CheckLose();
         if (isLose)
         {
             Time.timeScale = 0f;
@@ -108,7 +108,25 @@ public class CheckWinManager : MonoBehaviour
         }
     }
 
-
+    private void CheckLose()
+    {
+        foreach (RealObject realObject in realObjectList)
+        {
+            if (realObject.OutOfCamera() && !realObject.IsDisposable())
+            {
+                isLose = true;
+                return;
+            }
+        }
+        foreach (RealObject realObject in realObjectList)
+        {
+            if (!realObject.CheckStopAfterRender())
+            {
+                isLose = false;
+                return;
+            }
+        }
+    }
     public void PrototypeRayRegistry(PrototypeRay prototypeRay)
     {
         prototypeRayList.Add(prototypeRay);
