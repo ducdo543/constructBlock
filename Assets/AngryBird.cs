@@ -55,7 +55,7 @@ public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         distance = Vector3.Distance(launchPosition, transform.position);
         Force = launchPower * distance * launchDir;
         initialVelocity = Force / rb.mass;
-        trajectoryPreview.ShowTrajectory(transform.position, initialVelocity);
+        trajectoryPreview.ShowTrajectory(initialVelocity);
 
     }
 

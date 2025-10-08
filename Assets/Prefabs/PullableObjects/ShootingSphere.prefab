@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85b58a8015050af418c09eae10f78a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objectTransform: {fileID: 1935062189659115896}
+  pointerCenterTransform: {fileID: 0}
   radius: 2
   segments: 100
 --- !u!1 &1980847763203031056
@@ -431,6 +431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timeStep: 0.1
+  pointerCenterTransform: {fileID: 1935062189659115896}
 --- !u!198 &1138330998969620543
 ParticleSystem:
   m_ObjectHideFlags: 0

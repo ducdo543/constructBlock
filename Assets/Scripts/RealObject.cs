@@ -38,7 +38,7 @@ public class RealObject : MonoBehaviour
         }
 
         // Check if the object has stopped moving at regular intervals
-        if (objectRenderer.enabled)
+        if (objectRenderer.enabled && objectRigidbody.isKinematic == false)
         {
             if (objectRigidbody.velocity.sqrMagnitude < 0.001f)
             {

@@ -9,6 +9,8 @@ public class TrajectoryPreview : MonoBehaviour
 
     private int dotCount = 20;
     [SerializeField] private float timeStep = 0.1f;
+    [SerializeField] private Transform pointerCenterTransform;
+    private Vector3 startPos;
 
     void Awake()
     {
@@ -21,9 +23,11 @@ public class TrajectoryPreview : MonoBehaviour
         //    ps.Play();
         //    ps.Simulate(0, true, true); // Force particle system to initialize immediately
         //}
+        startPos = pointerCenterTransform.position;
+
     }
 
-    public void ShowTrajectory(Vector3 startPos, Vector3 launchVelocity)
+    public void ShowTrajectory(Vector3 launchVelocity)
     {
 
         for (int i =0; i < dotCount; i++)
@@ -32,7 +36,7 @@ public class TrajectoryPreview : MonoBehaviour
             Vector3 pos = startPos + launchVelocity * t + 0.5f * Physics.gravity * t * t;
 
             particles[i].position = pos;
-            particles[i].startSize = 0.1f;
+            particles[i].startSize = 0.2f;
             particles[i].startColor = Color.red;
             particles[i].remainingLifetime = 1f;
         }
