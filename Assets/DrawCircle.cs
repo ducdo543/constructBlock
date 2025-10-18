@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class DrawCircle : MonoBehaviour
 {
-    [SerializeField] private Transform pointerCenterTransform;
+    [SerializeField] public Transform pointerCenterTransform;
     public float radius = 2f;
     public int segments = 100;
     private LineRenderer line;

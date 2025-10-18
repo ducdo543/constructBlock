@@ -5,7 +5,8 @@ using UnityEngine.EventSystems;
 
 public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
-    public Vector3 launchPosition; // the initial position of the object
+    private Vector3 launchPointerCenterPos; // the initial position of the pointerCenter
+    private Vector3 initialPosition; // the initial position of the object
     public float launchPower = 10f;
 
     private Vector3 dragStartPos;
@@ -23,7 +24,8 @@ public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     private Vector3 initialVelocity;
     void Start()
     {
-        launchPosition = transform.position;
+        initialPosition = transform.position;
+        launchPointerCenterPos = drawCircle.pointerCenterTransform.position;
         rb = GetComponent<Rigidbody>();
         rb.isKinematic = true; // initially kinematic so it doesn't fall
     }
@@ -43,16 +45,21 @@ public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         currentDragPos = GetMouseWorldPos(eventData);
 
         // Limit the drag distance
-        Vector3 dragVector = currentDragPos - launchPosition;
+        Vector3 dragVector = currentDragPos - launchPointerCenterPos;
         dragVector = Vector3.ClampMagnitude(dragVector, 2f);
 
         // update position of the object 
-        transform.position = launchPosition + dragVector;
+        transform.position = initialPosition + dragVector;
+        // update current pointer center position
+        //currentPointerCenterPos = launchPointerCenterPos + dragVector;
 
 
         // Trajectory preview
-        launchDir = (launchPosition - transform.position).normalized;
-        distance = Vector3.Distance(launchPosition, transform.position);
+        //launchDir = (launchPointerCenterPos - currentPointerCenterPos).normalized;
+        //distance = Vector3.Distance(launchPointerCenterPos, currentPointerCenterPos);
+        launchDir = (initialPosition - transform.position).normalized;
+        distance = Vector3.Distance(transform.position, initialPosition);
+
         Force = launchPower * distance * launchDir;
         initialVelocity = Force / rb.mass;
         trajectoryPreview.ShowTrajectory(initialVelocity);
@@ -79,7 +86,7 @@ public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     {
         var cam = Camera.main;
         var ray = cam.ScreenPointToRay(eventData.position);
-        Plane plane = new Plane(Vector3.forward, launchPosition);
+        Plane plane = new Plane(Vector3.forward, launchPointerCenterPos);
         plane.Raycast(ray, out float dist);
         return ray.GetPoint(dist);
     }
