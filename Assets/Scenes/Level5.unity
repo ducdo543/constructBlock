@@ -164,6 +164,7 @@ GameObject:
   - component: {fileID: 26610649}
   - component: {fileID: 26610651}
   - component: {fileID: 26610650}
+  - component: {fileID: 26610652}
   m_Layer: 5
   m_Name: Compliment
   m_TagString: Untagged
@@ -210,7 +211,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: FANTASTIC!!
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -287,6 +288,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 26610648}
   m_CullTransparentMesh: 1
+--- !u!114 &26610652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26610648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd9a14cf0f079045ba9a7435ab5ca7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tmp: {fileID: 26610650}
+  fullText: FANTASTIC!!
+  delay: 0.05
 --- !u!1 &92363752
 GameObject:
   m_ObjectHideFlags: 0
@@ -444,7 +460,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.21960784, g: 0.21960784, b: 0.21960784, a: 0.5921569}
+  m_Color: {r: 0.21960784, g: 0.21960784, b: 0.21960784, a: 0.9490196}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -700,6 +716,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   rayDistance: 0.03
+--- !u!1 &556254818 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7691572363013070796, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
+    type: 3}
+  m_PrefabInstance: {fileID: 539659410732519441}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &577061690
 GameObject:
   m_ObjectHideFlags: 0
@@ -1193,6 +1215,47 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 539659410732519441}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1456875217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 556254818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6c5f5387abfe7e45bb50bd299fcf808, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canvasGroup: {fileID: 1456875218}
+  fadeDuration: 0.5
+--- !u!225 &1456875218
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 556254818}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &1456875220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 556254818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17f0d7615c2bc3243aec98f0d53df4b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiFadeGroup: {fileID: 1456875217}
+  textSequence: {fileID: 26610652}
+  delayBeforeTypewriter: 0.1
 --- !u!1 &1554313362
 GameObject:
   m_ObjectHideFlags: 0
@@ -1913,7 +1976,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.2
+      scalar: 0.1
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -6565,7 +6628,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!60 &1820995106
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -7517,15 +7580,14 @@ PrefabInstance:
     - target: {fileID: 7691572363013070796, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8494652461247531774, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
         type: 3}
       propertyPath: m_Name
       value: UICanvas
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 6834487049931288180, guid: 2484a5740b7e41e4493f40b0d2d32ebe, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6232378277195889199, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
@@ -7536,7 +7598,19 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1644019648}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7691572363013070796, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1456875218}
+    - targetCorrespondingSourceObject: {fileID: 7691572363013070796, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1456875217}
+    - targetCorrespondingSourceObject: {fileID: 7691572363013070796, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1456875220}
   m_SourcePrefab: {fileID: 100100000, guid: 2484a5740b7e41e4493f40b0d2d32ebe, type: 3}
 --- !u!4 &543450651650319893
 Transform:

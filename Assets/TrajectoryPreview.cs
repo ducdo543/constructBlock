@@ -36,7 +36,7 @@ public class TrajectoryPreview : MonoBehaviour
             Vector3 pos = startPos + launchVelocity * t + 0.5f * Physics.gravity * t * t;
 
             particles[i].position = pos;
-            particles[i].startSize = 0.2f;
+            particles[i].startSize = 0.1f;
             particles[i].startColor = Color.red;
             particles[i].remainingLifetime = 1f;
         }

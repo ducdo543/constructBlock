@@ -1,0 +1,31 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class WinUIController : MonoBehaviour
+{
+    [Header("WinUI fade serializeField")]
+    [SerializeField] private UIFadeGroup uiFadeGroup;
+
+    [Header("Typewriter Effect Settings")]
+    [SerializeField] private UITypeWriterEffect textSequence;
+    [SerializeField] private float delayBeforeTypewriter = 0.1f;
+
+    
+    void Awake()
+    {
+        StartCoroutine(ShowWinSequence());
+    }
+
+
+    private IEnumerator ShowWinSequence()
+    {
+        yield return StartCoroutine(uiFadeGroup.FadeIn());
+        yield return new WaitForSeconds(delayBeforeTypewriter);
+
+        if (textSequence != null)
+        {
+            yield return StartCoroutine(textSequence.TypeWriterEffect());
+        }
+    }    
+}

@@ -6,12 +6,8 @@ public class UIFadeGroup : MonoBehaviour
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private float fadeDuration = 1.5f;
 
-    private void Awake()
-    {
-        StartCoroutine(FadeIn());
-    }
 
-    private IEnumerator FadeIn()
+    public IEnumerator FadeIn()
     {
         canvasGroup.alpha = 0f;
         canvasGroup.interactable = false;
@@ -29,5 +25,6 @@ public class UIFadeGroup : MonoBehaviour
         canvasGroup.alpha = 1f;
         canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;
+
     }
 }
