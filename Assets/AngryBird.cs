@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
-    private Vector3 launchPointerCenterPos; // the initial position of the pointerCenter
+    private Vector3 launchPointerCenterPos; // the initial position of the pointerCenter, the center of circle
     private Vector3 initialPosition; // the initial position of the object
     public float launchPower = 10f;
 
@@ -16,7 +16,7 @@ public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
 
     // trajectory preview and Circle
     [SerializeField] private TrajectoryPreview trajectoryPreview;
-    [SerializeField] private DrawCircle drawCircle;
+    [SerializeField] private DrawCircle circle;
     // expected direction and force to calculate trajectory
     private Vector3 launchDir;
     private float distance;
@@ -25,7 +25,7 @@ public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
     void Start()
     {
         initialPosition = transform.position;
-        launchPointerCenterPos = drawCircle.pointerCenterTransform.position;
+        launchPointerCenterPos = circle.pointerCenterTransform.position;
         rb = GetComponent<Rigidbody>();
         rb.isKinematic = true; // initially kinematic so it doesn't fall
     }
@@ -51,12 +51,10 @@ public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         // update position of the object 
         transform.position = initialPosition + dragVector;
         // update current pointer center position
-        //currentPointerCenterPos = launchPointerCenterPos + dragVector;
+        
 
 
         // Trajectory preview
-        //launchDir = (launchPointerCenterPos - currentPointerCenterPos).normalized;
-        //distance = Vector3.Distance(launchPointerCenterPos, currentPointerCenterPos);
         launchDir = (initialPosition - transform.position).normalized;
         distance = Vector3.Distance(transform.position, initialPosition);
 
@@ -77,7 +75,7 @@ public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
 
         // remove trajectory preview and circle
         trajectoryPreview.ClearTrajectory();
-        drawCircle.OnDisable();
+        circle.OnDisable();
 
 
     }

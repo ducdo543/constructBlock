@@ -19,7 +19,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
+    
     public void CallWinUI()
     {
         winUI.SetActive(true);

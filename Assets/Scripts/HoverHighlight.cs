@@ -1,8 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class HoverHighlight : MonoBehaviour
+public class HoverHighlight : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private Material hightlightMaterial;
 
@@ -16,12 +17,12 @@ public class HoverHighlight : MonoBehaviour
         originalMaterial = rend.material;
     }
 
-    void OnMouseEnter()
+    public void OnPointerEnter(PointerEventData eventData)
     {
         rend.material = hightlightMaterial;
     }
 
-    void OnMouseExit()
+    public void OnPointerExit(PointerEventData eventData)
     {
         rend.material = originalMaterial;
     }

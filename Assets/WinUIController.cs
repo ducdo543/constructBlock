@@ -21,11 +21,20 @@ public class WinUIController : MonoBehaviour
     private IEnumerator ShowWinSequence()
     {
         yield return StartCoroutine(uiFadeGroup.FadeIn());
-        yield return new WaitForSeconds(delayBeforeTypewriter);
+        yield return new WaitForSecondsRealtime(delayBeforeTypewriter);
 
         if (textSequence != null)
         {
             yield return StartCoroutine(textSequence.TypeWriterEffect());
         }
-    }    
+    }
+
+    // button function
+    public void NextLevel()
+    {
+        Time.timeScale = 1f;
+        int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+        UnityEngine.SceneManagement.SceneManager.LoadScene(currentSceneIndex + 1);
+        
+    }
 }

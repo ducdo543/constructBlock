@@ -5,7 +5,7 @@ using UnityEngine;
 public class RealObject : MonoBehaviour
 {
     private Renderer objectRenderer;
-    private Collider objectCollider;
+    private Collider[] childColliders;
     private Rigidbody objectRigidbody;
 
     private bool isRegistered = false;
@@ -18,7 +18,7 @@ public class RealObject : MonoBehaviour
     void Awake()
     {
         objectRenderer = GetComponent<Renderer>();
-        objectCollider = GetComponent<Collider>();
+        childColliders = GetComponentsInChildren<Collider>();
         objectRigidbody = GetComponent<Rigidbody>();
 
     }
@@ -61,7 +61,10 @@ public class RealObject : MonoBehaviour
     {
         // disable the real object at the start if have ghost object
         objectRenderer.enabled = false;
-        objectCollider.enabled = false;
+        foreach (var col in childColliders) 
+        { 
+            col.enabled = false; 
+        }
         objectRigidbody.isKinematic = true;
     }
     public void EnableObject()
@@ -69,7 +72,10 @@ public class RealObject : MonoBehaviour
         // enable the real object when called
         gameObject.SetActive(true); // Ensure the real object is active
         objectRenderer.enabled = true;
-        objectCollider.enabled = true;
+        foreach (var col in childColliders) 
+        { 
+            col.enabled = true; 
+        }
         objectRigidbody.isKinematic = false;
     }
 

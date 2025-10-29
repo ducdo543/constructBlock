@@ -12,6 +12,7 @@ public class CheckWinManager : MonoBehaviour
     private List<PrototypeRay> prototypeRayList = new List<PrototypeRay>();
 
     private bool isWin = true;
+    private bool flag_won = false;
     private bool isLose = true;
     void Awake()
     {
@@ -28,7 +29,7 @@ public class CheckWinManager : MonoBehaviour
     
     private void LateUpdate()
     {
-
+        
         //foreach (RealObject obj in realObjectList)
         //{
         //    if (obj.IsDisposable())
@@ -56,13 +57,12 @@ public class CheckWinManager : MonoBehaviour
 
 
         // After checking, determine win status
-        if (isWin)
+        if ((isWin) && (!flag_won))
         {
             Time.timeScale = 0f;
             UIManager.Instance.CallWinUI();
+            flag_won = true;
 
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-            Time.timeScale = 1f;
             return;
         }
         else
