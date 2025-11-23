@@ -144,8 +144,15 @@ public class LevelEditorUIToolkit : EditorWindow
 
     void ApplyPrefabs()
     {
-        GameObject parent = new GameObject("LevelGrid");
+        GameObject parent = new GameObject("LevelGrid", typeof(RectTransform));
+        RectTransform parentRT = parent.GetComponent<RectTransform>();
+        parentRT.anchorMin = new Vector2(0.5f, 0.5f);
+        parentRT.anchorMax = new Vector2(0.5f, 0.5f);
+        parentRT.pivot = new Vector2(0.5f, 0.5f);
+        parentRT.anchoredPosition = Vector2.zero;
 
+
+        // creating gameobject prefab from prefabField
         GameObject selectedPrefab = prefabButtonField.value as GameObject ?? prefabImageField.value as GameObject;
         if (selectedPrefab == null)
         {
@@ -166,7 +173,7 @@ public class LevelEditorUIToolkit : EditorWindow
 
 
         // offset positions (center button is the center of LevelGrid)
-        Vector3 offset = new Vector3((columns - 1) / 2.0f, - (rows - 1) / 2.0f, 0);
+        Vector2 offset = new Vector2((columns - 1) / 2.0f, (rows - 1) / 2.0f);
 
         // create instances based on selected cells
         for (int i = 0; i < rows; i++)
@@ -175,17 +182,22 @@ public class LevelEditorUIToolkit : EditorWindow
             {
                 if (selectedCells[i, j])
                 {
-                    GameObject obj = (GameObject)PrefabUtility.InstantiatePrefab(selectedPrefab, parent.transform);
+                    GameObject obj = (GameObject)PrefabUtility.InstantiatePrefab(selectedPrefab, parentRT);
 
-                    obj.transform.position = Vector3.Scale(new Vector3(j, -i, 0) - offset, size);
+                    RectTransform objRT = obj.GetComponent<RectTransform>();
+                    if (objRT != null)
+                    {
+                        objRT.anchoredPosition = new Vector2((j - offset.x) * size.x, -(i - offset.y) * size.y);
+                    }
                 }
             }
         }
 
-        if (levelMenuCanvasField != null)
+        if (levelMenuCanvasField?.value != null)
         {
             GameObject levelMenuCanvas = levelMenuCanvasField.value as GameObject;
-            parent.transform.SetParent(levelMenuCanvas.transform, false);
+            RectTransform levelMenuCanvasRT = levelMenuCanvas.GetComponent<RectTransform>();
+            parentRT.SetParent(levelMenuCanvasRT, false);
         }
     }
 }
