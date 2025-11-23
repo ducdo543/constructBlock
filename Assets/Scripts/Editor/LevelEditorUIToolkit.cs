@@ -1,0 +1,191 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEngine.UIElements;
+using UnityEditor.UIElements;
+
+public class LevelEditorUIToolkit : EditorWindow
+{
+    [MenuItem("Tools/Level Editor UI Toolkit")]
+    public static void ShowWindow()
+    {
+        LevelEditorUIToolkit wnd = GetWindow<LevelEditorUIToolkit>();
+        wnd.titleContent = new GUIContent("Level Editor");
+    }
+
+    int rows = 13;
+    int columns = 13;
+
+    bool[,] selectedCells;
+
+    ObjectField levelMenuCanvasField; // to contain the generated level grid
+    VisualElement gridContainer;
+    ObjectField prefabButtonField;
+    ObjectField prefabImageField;
+    Button applyButton;
+
+    public void CreateGUI()
+    {
+        selectedCells = new bool[rows, columns];
+
+        // Root container
+        VisualElement root = rootVisualElement;
+        root.style.paddingLeft = 10;
+        root.style.paddingTop = 10;
+
+
+        // Row & Column fields
+        IntegerField rowField = new IntegerField("Rows");
+        rowField.value = rows;
+        int halfWidth = (int)(position.width / 2);
+        rowField.style.width = halfWidth;
+        rowField.tooltip = "Allowed range: 1–30";
+        rowField.RegisterValueChangedCallback(evt =>
+        {
+            int newValue = Mathf.Clamp(evt.newValue, 1, 30);
+
+            if (newValue != evt.newValue)
+            {
+                rowField.SetValueWithoutNotify(newValue);
+            }
+            rows = newValue;
+            RebuildGrid();
+        });
+        root.Add(rowField);
+
+        root.RegisterCallback<GeometryChangedEvent>(evt =>
+        {
+            int halfWidth = (int)(position.width / 2);
+            rowField.style.width = halfWidth;
+        });
+
+        IntegerField colField = new IntegerField("Columns");
+        colField.value = columns;
+        colField.RegisterValueChangedCallback(evt => {
+            int newValue = Mathf.Clamp(evt.newValue, 1, 30);
+
+            if (newValue != evt.newValue)
+            {
+                colField.SetValueWithoutNotify(newValue);
+            }
+            columns = newValue;
+            RebuildGrid();
+        });
+        root.Add(colField);
+
+
+        // LevelMenuCanvas selector
+        levelMenuCanvasField = new ObjectField("GameobjectLevelMenuCanvas");
+        levelMenuCanvasField.objectType = typeof(GameObject);
+        root.Add(levelMenuCanvasField);
+            // looking for a GameObject LevelMenuCanvas
+        GameObject levelMenuCanvasGO = GameObject.Find("LevelMenuCanvas");
+        if (levelMenuCanvasGO != null)
+        {
+            levelMenuCanvasField.SetValueWithoutNotify(levelMenuCanvasGO);
+        }
+        else
+        {
+            Debug.LogWarning("Couldn't find GameObject LevelMenuCanvas in the scene.");
+        }
+
+
+
+        // Prefab selectors
+        prefabButtonField = new ObjectField("Button Prefab");
+        prefabButtonField.objectType = typeof(GameObject);
+        root.Add(prefabButtonField);
+
+        prefabImageField = new ObjectField("Image Prefab");
+        prefabImageField.objectType = typeof(GameObject);
+        root.Add(prefabImageField);
+
+        // Grid container
+        gridContainer = new VisualElement();
+        gridContainer.style.flexDirection = FlexDirection.Column;
+        gridContainer.style.marginTop = 10;
+        root.Add(gridContainer);
+
+        RebuildGrid();
+
+        // Apply button
+        applyButton = new Button(ApplyPrefabs) { text = "Apply" };
+        applyButton.style.marginTop = 10;
+        root.Add(applyButton);
+    }
+
+    void RebuildGrid()
+    {
+        gridContainer.Clear();
+        selectedCells = new bool[rows, columns];
+
+        for (int i = 0; i < rows; i++)
+        {
+            VisualElement rowContainer = new VisualElement();
+            rowContainer.style.flexDirection = FlexDirection.Row;
+            for (int j = 0; j < columns; j++)
+            {
+                Button cellBtn = new Button();
+                cellBtn.style.width = 30;
+                cellBtn.style.height = 30;
+                cellBtn.style.marginRight = 2;
+                cellBtn.style.marginBottom = 2;
+                cellBtn.style.backgroundColor = new Color(1, 1, 1, 1); 
+                int r = i, c = j;
+                cellBtn.clicked += () =>
+                {
+                    selectedCells[r, c] = !selectedCells[r, c];
+                    cellBtn.style.backgroundColor = selectedCells[r, c] ? Color.green : Color.white;
+                };
+                rowContainer.Add(cellBtn);
+            }
+            gridContainer.Add(rowContainer);
+        }
+    }
+
+    void ApplyPrefabs()
+    {
+        GameObject parent = new GameObject("LevelGrid");
+
+        GameObject selectedPrefab = prefabButtonField.value as GameObject ?? prefabImageField.value as GameObject;
+        if (selectedPrefab == null)
+        {
+            Debug.LogWarning("haven't chosen prefab!");
+            return;
+        }
+
+        // get size of prefab
+        GameObject prefabInstance = GameObject.Instantiate(selectedPrefab);
+        RectTransform rect = prefabInstance.GetComponent<RectTransform>();
+        Vector2 size = Vector2.zero;
+        if (rect != null)
+        {
+            size = rect.rect.size;
+            Debug.Log("Prefab size: " + size);
+        }
+        GameObject.DestroyImmediate(prefabInstance);
+
+
+        // offset positions (center button is the center of LevelGrid)
+        Vector3 offset = new Vector3((columns - 1) / 2.0f, - (rows - 1) / 2.0f, 0);
+
+        // create instances based on selected cells
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < columns; j++)
+            {
+                if (selectedCells[i, j])
+                {
+                    GameObject obj = (GameObject)PrefabUtility.InstantiatePrefab(selectedPrefab, parent.transform);
+
+                    obj.transform.position = Vector3.Scale(new Vector3(j, -i, 0) - offset, size);
+                }
+            }
+        }
+
+        if (levelMenuCanvasField != null)
+        {
+            GameObject levelMenuCanvas = levelMenuCanvasField.value as GameObject;
+            parent.transform.SetParent(levelMenuCanvas.transform, false);
+        }
+    }
+}
