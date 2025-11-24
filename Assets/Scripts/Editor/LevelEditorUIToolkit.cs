@@ -14,6 +14,7 @@ public class LevelEditorUIToolkit : EditorWindow
 
     int rows = 13;
     int columns = 13;
+    int startLevel = 1; // create 3 button level means startLevel=1, endLevel=3
 
     bool[,] selectedCells;
 
@@ -33,7 +34,7 @@ public class LevelEditorUIToolkit : EditorWindow
         root.style.paddingTop = 10;
 
 
-        // Row & Column fields
+        // Row & Column & StartNumberOfLevel fields
         IntegerField rowField = new IntegerField("Rows");
         rowField.value = rows;
         int halfWidth = (int)(position.width / 2);
@@ -72,6 +73,13 @@ public class LevelEditorUIToolkit : EditorWindow
         });
         root.Add(colField);
 
+        IntegerField startLevelField = new IntegerField("Start Number Of Level");
+        startLevelField.value = startLevel;
+        startLevelField.RegisterValueChangedCallback(evt =>
+        {
+            startLevel = evt.newValue;
+        });
+        root.Add(startLevelField);
 
         // LevelMenuCanvas selector
         levelMenuCanvasField = new ObjectField("GameobjectLevelMenuCanvas");
@@ -94,6 +102,19 @@ public class LevelEditorUIToolkit : EditorWindow
         prefabButtonField = new ObjectField("Button Prefab");
         prefabButtonField.objectType = typeof(GameObject);
         root.Add(prefabButtonField);
+            // looking for a prefab ButtonLevel in Project
+        string[] guids = AssetDatabase.FindAssets("LevelButton t:Prefab");
+        if (guids.Length > 0)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guids[0]);
+            GameObject buttonPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            prefabButtonField.SetValueWithoutNotify(buttonPrefab);
+        }
+        else
+        {
+            Debug.LogWarning("Couldn't find prefab ButtonLevel in the project.");
+        }
+
 
         prefabImageField = new ObjectField("Image Prefab");
         prefabImageField.objectType = typeof(GameObject);
@@ -151,6 +172,8 @@ public class LevelEditorUIToolkit : EditorWindow
         parentRT.pivot = new Vector2(0.5f, 0.5f);
         parentRT.anchoredPosition = Vector2.zero;
 
+        // temp number of start level
+        int tempStartLevel = startLevel;
 
         // creating gameobject prefab from prefabField
         GameObject selectedPrefab = prefabButtonField.value as GameObject ?? prefabImageField.value as GameObject;
@@ -176,7 +199,7 @@ public class LevelEditorUIToolkit : EditorWindow
         Vector2 offset = new Vector2((columns - 1) / 2.0f, (rows - 1) / 2.0f);
 
         // create instances based on selected cells
-        for (int i = 0; i < rows; i++)
+        for (int i = rows - 1; i>= 0; i--)
         {
             for (int j = 0; j < columns; j++)
             {
@@ -189,6 +212,15 @@ public class LevelEditorUIToolkit : EditorWindow
                     {
                         objRT.anchoredPosition = new Vector2((j - offset.x) * size.x, -(i - offset.y) * size.y);
                     }
+
+                    // change number of level of button
+                    NumberOfLevel numberOfLevel = obj.GetComponent<NumberOfLevel>();
+                    if (numberOfLevel != null)
+                    {
+                        numberOfLevel.ChangeNumberOfLevel(tempStartLevel);
+                    }
+                    tempStartLevel++;
+
                 }
             }
         }
