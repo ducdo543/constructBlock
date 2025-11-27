@@ -9,5 +9,10 @@ public class InGameUIController : MonoBehaviour
     {
         int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
         UnityEngine.SceneManagement.SceneManager.LoadScene(currentSceneIndex);
-    }    
+    }
+
+    public void ToLevelSelectionMenu()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("LevelSelectionMenu");
+    }
 }

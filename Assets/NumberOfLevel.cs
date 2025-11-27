@@ -7,17 +7,18 @@ public class NumberOfLevel : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI tmpro;
 
-    public int numberLevel { get; private set; } = 0;
+    [SerializeField] public int numberLevel = 0;
 
     // we use ChangeNumberOfLevel to change numberLevel in editor
-    // but in runtime, it's another instance, numberLevel is still 0
+    // using serializeField for numberLevel to retain value.
+    // if we mistakenly change the numberLevel, use OnValidate() below to receive number again from tmpro
     public void ChangeNumberOfLevel(int level)
     {
         numberLevel = level;
         tmpro.text = numberLevel.ToString();
     }
 
-    private void Awake()
+    private void OnValidate()
     {
         // assign numberLevel from tmpro text
         if (tmpro != null)

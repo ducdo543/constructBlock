@@ -68,6 +68,53 @@ public class UITypeWriterEffect : MonoBehaviour
     }
 }
 
+//int currentLevel = PlayerPrefs.GetInt("CurrentLevel", 0);
+//int previousLevel = PlayerPrefs.GetInt("PreviousLevel", -1);
+
+//bool shouldDelay = (currentLevel != previousLevel);
+
+//for(int i =0; i < fullText.Length; i++)
+//{
+//    Button btn = buttons[i];
+//    Animator anim = btn.GetComponent<Animator>();
+//    anim.enabled = false;
+
+//    if(i < currentLevel)
+//    {
+//        btn.interactable = true;
+//        anim.enabled = false;
+//        btn.image.color = Color.yellow;
+//    }
+//    else if(i == currentLevel)
+//    {
+//        btn.interactable = true;
+//        btn.image.color = Color.gray;
+
+//        if(shouldDelay)
+//        {
+//            StartCoroutine(StartFlashingAfterDelay(anim, 1f));
+//        }
+//        else
+//        {
+//            anim.enabled = true;
+//        }
+//    }
+//    else
+//    {
+//        btn.interactable = false;
+//        btn.image.color = Color.grey;
+//    }
+
+//}
+
+//PlayerPrefs.SetInt("PreviousLevel", currentLevel);
+//PlayerPrefs.Save();
+
+//IEnumerator StartFlashingAfterDelay(Animator anim, float delay)
+//{
+//    yield return new WaitForSeconds(delay);
+//    anim.enabled = true;
+//}
 
 
 

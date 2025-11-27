@@ -226,7 +226,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1978624646}
         m_TargetAssemblyTypeName: InGameUIController, Assembly-CSharp
-        m_MethodName: RetryLevel
+        m_MethodName: ToLevelSelectionMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
