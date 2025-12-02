@@ -14,6 +14,7 @@ public class CheckWinManager : MonoBehaviour
     private bool isWin = true;
     private bool flag_won = false;
     private bool isLose = true;
+    private bool flag_lost = false;
     void Awake()
     {
         if (Instance == null)
@@ -70,36 +71,14 @@ public class CheckWinManager : MonoBehaviour
             isWin = true;
         }
 
-
         // Check lose condition
-        //foreach (RealObject realObject in realObjectList)
-        //{
-        //    if (realObject.IsDisposable() && realObject.OutOfCamera())
-        //        continue;
-
-        //    if (!realObject.CheckStopAfterRender())
-        //    {
-        //        isLose = false;
-        //        break;
-        //    }
-        //}
-
-        //foreach (RealObject realObject in realObjectList)
-        //{
-        //    if (!realObject.IsDisposable() && realObject.OutOfCamera())
-        //    {
-        //        isLose = true;
-        //        break;
-        //    }
-        //}
-
         CheckLose();
-        if (isLose)
+        if ((isLose) && (!flag_lost))
         {
             Time.timeScale = 0f;
             UIManager.Instance.CallLoseUI();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-            Time.timeScale = 1f;
+            flag_lost = true;
+
             return;
         }
         else

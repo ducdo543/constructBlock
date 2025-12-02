@@ -1,0 +1,36 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using DG.Tweening;
+
+public class IncisorUIController : MonoBehaviour
+{
+    public float fadeTime = 1f;
+    public CanvasGroup incisorCanvasGroup;
+    public RectTransform panelRect;
+
+    public void ElementsFadeIn()
+    {
+        gameObject.SetActive(true);
+
+        // pause game 
+        Time.timeScale = 0f;
+
+        incisorCanvasGroup.alpha = 0f;
+        panelRect.anchoredPosition = new Vector2(0, -1000);
+
+        panelRect.DOAnchorPos(Vector2.zero, fadeTime).SetEase(Ease.OutElastic).SetUpdate(true);
+        incisorCanvasGroup.DOFade(1f, fadeTime).SetUpdate(true);
+    }    
+
+    public void ElementsFadeOut()
+    {
+        panelRect.DOAnchorPos(new Vector2(0, -1000), fadeTime).SetEase(Ease.InOutQuint).SetUpdate(true);
+        incisorCanvasGroup.DOFade(0f, fadeTime).SetUpdate(true)
+            .OnComplete(() =>
+            {
+                gameObject.SetActive(false);
+                Time.timeScale = 1f;
+            });
+    }
+}

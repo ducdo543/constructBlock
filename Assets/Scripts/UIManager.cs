@@ -29,4 +29,12 @@ public class UIManager : MonoBehaviour
     {
         loseUI.SetActive(true);
     }
+
+    // Retry the current level
+    public void RetryLevel()
+    {
+        Time.timeScale = 1f;
+        int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+        SceneFader.Instance.FadeToScene(sceneIndex: currentSceneIndex);
+    }
 }
