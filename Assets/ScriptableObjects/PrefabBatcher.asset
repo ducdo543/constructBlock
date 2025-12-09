@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d8514a5665c70e488b161f107eea224, type: 3}
+  m_Name: PrefabBatcher
+  m_EditorClassIdentifier: 
+  m_prefab: {fileID: 332237320953858917, guid: a2e5793a1ac32d04e812ad850d955fa3, type: 3}
+  m_scenes:
+  - {fileID: 102900000, guid: 62aefc1489f86af4a9620e264a479d5d, type: 3}
+  - {fileID: 102900000, guid: 0be6861edf56da9449a2dfbbc179c607, type: 3}
+  - {fileID: 102900000, guid: c4a53af047c656c40bd1f20e8ccba584, type: 3}

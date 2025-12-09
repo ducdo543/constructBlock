@@ -9,7 +9,7 @@ public class LevelButtonController : MonoBehaviour
     public void SwitchLevel()
     {
         string sceneName = "Level" + numberOfLevel.numberLevel.ToString();
-        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+        SceneLoader.LoadSceneCustom(sceneName);
 
     }
 }

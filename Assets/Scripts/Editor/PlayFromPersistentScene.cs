@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
 
-[InitializeOnLoad]
+//[InitializeOnLoad]
 public static class PlayFromPersistentScene
 {
     private static string lastSceneName;
@@ -33,13 +33,13 @@ public static class PlayFromPersistentScene
             // Load the PersistentScene
             SceneManager.LoadScene("PersistentScene", LoadSceneMode.Additive);
 
-            // if we have a last scene path, load it additively
-            if (!string.IsNullOrEmpty(lastSceneName))
-            {
-                SceneManager.LoadScene(lastSceneName, LoadSceneMode.Additive);
-            }
+            //// if we have a last scene path, load it additively
+            //if (!string.IsNullOrEmpty(lastSceneName))
+            //{
+            //    SceneManager.LoadScene(lastSceneName, LoadSceneMode.Additive);
+            //}
 
-            SceneManager.sceneLoaded += OnSceneLoaded;
+            //SceneManager.sceneLoaded += OnSceneLoaded;
         }
     }
 
@@ -47,14 +47,15 @@ public static class PlayFromPersistentScene
     {
         if (scene.name == "PersistentScene")
         {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
+            Debugger.LogAllLoadedScenes();
+            //SceneManager.sceneLoaded -= OnSceneLoaded;
 
-            Debug.Log("PersistentScene loaded, now unloading...");
+            //Debug.Log("PersistentScene loaded, now unloading...");
 
-            // Unload PersistentScene (objects in DontDestroyOnLoad still alive)
-            Scene persistent = SceneManager.GetSceneByName("PersistentScene");
-            if (persistent.IsValid())
-                SceneManager.UnloadSceneAsync(persistent);
+            //// Unload PersistentScene (objects in DontDestroyOnLoad still alive)
+            //Scene persistent = SceneManager.GetSceneByName("PersistentScene");
+            //if (persistent.IsValid())
+            //    SceneManager.UnloadSceneAsync(persistent);
         }
     }
 }

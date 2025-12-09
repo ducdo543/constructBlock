@@ -8,6 +8,7 @@ public class IncisorUIController : MonoBehaviour
     public float fadeTime = 1f;
     public CanvasGroup incisorCanvasGroup;
     public RectTransform panelRect;
+    public CanvasGroup panelCanvasGroup;
 
     public void ElementsFadeIn()
     {
@@ -18,8 +19,13 @@ public class IncisorUIController : MonoBehaviour
 
         incisorCanvasGroup.alpha = 0f;
         panelRect.anchoredPosition = new Vector2(0, -1000);
+        panelCanvasGroup.interactable = false;
 
-        panelRect.DOAnchorPos(Vector2.zero, fadeTime).SetEase(Ease.OutElastic).SetUpdate(true);
+        panelRect.DOAnchorPos(Vector2.zero, fadeTime).SetEase(Ease.OutElastic).SetUpdate(true)
+            .OnComplete(() =>
+            {
+                panelCanvasGroup.interactable = true;
+            });
         incisorCanvasGroup.DOFade(1f, fadeTime).SetUpdate(true);
     }    
 

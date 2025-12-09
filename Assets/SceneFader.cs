@@ -17,7 +17,7 @@ public class SceneFader : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+            //DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -39,18 +39,16 @@ public class SceneFader : MonoBehaviour
     /// Fade to scene with fade out -> load scene -> fade in
     /// </summary>
 
-    public void FadeToScene(string sceneName = null, int sceneIndex = -1)
+    public void FadeToScene(string sceneName = null)
     {
         gameObject.SetActive(true);
 
         if (fadeImage == null)
         {
             if (!string.IsNullOrEmpty(sceneName))
-                SceneManager.LoadScene(sceneName);
-            else if (sceneIndex >= 0)
-                SceneManager.LoadScene(sceneIndex);
+                SceneLoader.LoadSceneCustom(sceneName);
             else
-                Debug.LogWarning("FadeToScene: no sceneName or sceneIndex provided.");
+                Debug.LogWarning("FadeToScene: no sceneName");
             return;
         }
 
@@ -58,30 +56,48 @@ public class SceneFader : MonoBehaviour
         fadeImage.DOFade(1f, fadeTime).SetUpdate(true).OnComplete(() =>
         {
             // Load Scene async
-            StartCoroutine(LoadSceneAsync(sceneName, sceneIndex));
+            StartCoroutine(LoadSceneAsync(sceneName));
         });
     }
 
-    private IEnumerator LoadSceneAsync(string sceneName, int sceneIndex)
+    private IEnumerator LoadSceneAsync(string sceneName)
     {
-        AsyncOperation op;
-        if (!string.IsNullOrEmpty(sceneName))
-            op = SceneManager.LoadSceneAsync(sceneName);
-        else
-            op = SceneManager.LoadSceneAsync(sceneIndex);
-
-        op.allowSceneActivation = false;
-        while (op.progress < 0.9f)
+        Scene currentScene = SceneManager.GetActiveScene();
+        // set active scene to PersistentScene temporarily to avoid issues when unloading current scene
+        var unLoadOp = SceneManager.UnloadSceneAsync(currentScene);
+        while (!unLoadOp.isDone)
         {
             yield return null;
         }
+
+        AsyncOperation op = null;
+        if (!string.IsNullOrEmpty(sceneName))
+        {
+            op = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+        }
+
+        if (op != null)
+        {
+            op.allowSceneActivation = false;
+        }
+        else
+        {
+            Debug.LogError("Scene name invalid!");
+        }
+
+            while (op.progress < 0.9f)
+            {
+                yield return null;
+            }
 
         op.allowSceneActivation = true;
 
         yield return null;
 
-        //yield return null;
+        // set the newly loaded scene as active
+        SceneManager.SetActiveScene(SceneManager.GetSceneByName(sceneName));
         fadeImage.DOFade(0f, fadeTime).SetUpdate(true);
+        yield return null; // wait a frame to ensure fadeImage start fading because DOTween is doing thing in the next frame
         yield return new WaitForSecondsRealtime(fadeTime);
         gameObject.SetActive(false);
     }
