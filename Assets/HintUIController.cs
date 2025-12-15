@@ -1,13 +1,15 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
-using DG.Tweening;
 
 public class HintUIController : MonoBehaviour
 {
     public float intervalBetweenAnimations = 1.5f;
     public float holdingTime = 0.5f;
     public RectTransform hintFingerRect;
+    public RectTransform canvasRootRect;
 
     [SerializeField] private List<Transform> hintObjTransfs;
     private OutlineHint outlineCurrent;
@@ -66,12 +68,26 @@ public class HintUIController : MonoBehaviour
 
             // Set hint finger position
             Vector3 screenPos = Camera.main.WorldToScreenPoint(hintObjTransfs[currentHintIndex].position);
-            Vector2 centeredPos = new Vector2(
-                screenPos.x - Screen.width * 0.5f,
-                screenPos.y - Screen.height * 0.5f
+            //Vector2 centeredPos = new Vector2(
+            //    screenPos.x - Screen.width * 0.5f,
+            //    screenPos.y - Screen.height * 0.5f
+            //);
+            //Debug.Log(centeredPos);
+
+            //hintFingerRect.anchoredPosition = centeredPos;
+
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                canvasRootRect,        
+                screenPos,
+                null,                    
+                out Vector2 localPos
             );
 
-            hintFingerRect.position = centeredPos;
+            hintFingerRect.anchoredPosition = localPos;
+
+            // offset for finger
+            Vector2 halfSize = hintFingerRect.rect.size * 0.5f;
+            hintFingerRect.anchoredPosition += new Vector2(halfSize.x, -halfSize.y);
 
             currentHintIndex++;
             moveNextHint = false;
