@@ -53,7 +53,12 @@ public class HintUIController : MonoBehaviour
     {
         while (currentHintIndex < hintObjTransfs.Count)
         {
-            if (moveNextHint == false)
+            //if (moveNextHint == false)
+            //{
+            //    yield return null;
+            //}
+
+            while (!moveNextHint)
             {
                 yield return null;
             }
@@ -68,13 +73,6 @@ public class HintUIController : MonoBehaviour
 
             // Set hint finger position
             Vector3 screenPos = Camera.main.WorldToScreenPoint(hintObjTransfs[currentHintIndex].position);
-            //Vector2 centeredPos = new Vector2(
-            //    screenPos.x - Screen.width * 0.5f,
-            //    screenPos.y - Screen.height * 0.5f
-            //);
-            //Debug.Log(centeredPos);
-
-            //hintFingerRect.anchoredPosition = centeredPos;
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 canvasRootRect,        
@@ -88,6 +86,23 @@ public class HintUIController : MonoBehaviour
             // offset for finger
             Vector2 halfSize = hintFingerRect.rect.size * 0.5f;
             hintFingerRect.anchoredPosition += new Vector2(halfSize.x, -halfSize.y);
+
+            // Get the OutlineHint component
+            outlineCurrent = hintObjTransfs[currentHintIndex].GetComponent<OutlineHint>();
+            if (outlineCurrent == null)
+            {
+                Debug.LogError($"Missing OutlineHint on {hintObjTransfs[currentHintIndex].name}");
+                break;
+            }
+            // animate the hintFinger
+            hintSequence = DOTween.Sequence();
+            hintSequence.Append(hintFingerRect.DOScale(0.8f, 0.05f).SetEase(Ease.InOutSine))
+                .AppendCallback(outlineCurrent.ShowOutline)
+                .AppendInterval(holdingTime)
+                .Append(hintFingerRect.DOScale(1f, 0.05f).SetEase(Ease.InOutSine))
+                .AppendCallback(outlineCurrent.HideOutline)
+                .AppendInterval(intervalBetweenAnimations)
+                .SetLoops(-1, LoopType.Restart);
 
             currentHintIndex++;
             moveNextHint = false;
