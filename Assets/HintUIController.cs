@@ -75,11 +75,13 @@ public class HintUIController : MonoBehaviour
             Vector3 screenPos = Camera.main.WorldToScreenPoint(hintObjTransfs[currentHintIndex].position);
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                canvasRootRect,        
+                canvasRootRect,
                 screenPos,
-                null,                    
+                null,
                 out Vector2 localPos
             );
+
+            //Vector2 localPos = (screenPos - new Vector3(Screen.width * 0.5f, Screen.height * 0.5f, 0f)) * scale;
 
             hintFingerRect.anchoredPosition = localPos;
 
