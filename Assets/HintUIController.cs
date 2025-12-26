@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class HintUIController : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class HintUIController : MonoBehaviour
     [SerializeField] private List<Transform> hintObjTransfs;
     private OutlineHint outlineCurrent;
 
+    public static bool canStartHint = false;
     public static HintUIController Instance;
     private bool moveNextHint = false;
     private int currentHintIndex = 0;
@@ -22,6 +24,8 @@ public class HintUIController : MonoBehaviour
 
     private void Awake()
     {
+
+        // Singleton pattern
         if (Instance == null)
         {
             Instance = this;
@@ -30,9 +34,13 @@ public class HintUIController : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        //// hintSequence initialization
+        //hintSequence = DOTween.Sequence();
     }
     private void Start()
     {
+
         //Disable all colliders of hintObjects
         foreach (Transform hintObjTransf in hintObjTransfs)
         {
@@ -51,7 +59,7 @@ public class HintUIController : MonoBehaviour
 
     private IEnumerator StartHintLoop()
     {
-        while (currentHintIndex < hintObjTransfs.Count)
+        while (currentHintIndex <= hintObjTransfs.Count)
         {
             //if (moveNextHint == false)
             //{
@@ -61,6 +69,24 @@ public class HintUIController : MonoBehaviour
             while (!moveNextHint)
             {
                 yield return null;
+            }
+
+            // hide previous outline
+            if (outlineCurrent != null)
+            {
+                outlineCurrent.HideOutline();
+            }
+
+            // cleanup after all hints are done
+            if (currentHintIndex == hintObjTransfs.Count)
+            {
+                if (hintSequence != null)
+                {
+                    hintSequence.Kill();
+                    hintSequence = null;
+                }
+                gameObject.SetActive(false);
+                break;
             }
 
 
@@ -89,7 +115,7 @@ public class HintUIController : MonoBehaviour
             Vector2 halfSize = hintFingerRect.rect.size * 0.5f;
             hintFingerRect.anchoredPosition += new Vector2(halfSize.x, -halfSize.y);
 
-            // Get the OutlineHint component
+            // Get the new OutlineHint component
             outlineCurrent = hintObjTransfs[currentHintIndex].GetComponent<OutlineHint>();
             if (outlineCurrent == null)
             {
@@ -97,75 +123,38 @@ public class HintUIController : MonoBehaviour
                 break;
             }
             // animate the hintFinger
-            hintSequence = DOTween.Sequence();
-            hintSequence.Append(hintFingerRect.DOScale(0.8f, 0.05f).SetEase(Ease.InOutSine))
-                .AppendCallback(outlineCurrent.ShowOutline)
-                .AppendInterval(holdingTime)
-                .Append(hintFingerRect.DOScale(1f, 0.05f).SetEase(Ease.InOutSine))
-                .AppendCallback(outlineCurrent.HideOutline)
-                .AppendInterval(intervalBetweenAnimations)
-                .SetLoops(-1, LoopType.Restart);
+            if (hintSequence == null)
+            {
+                hintSequence = DOTween.Sequence();
+                hintSequence.Append(hintFingerRect.DOScale(0.8f, 0.05f).SetEase(Ease.InOutSine))
+                    .AppendCallback(() =>
+                        outlineCurrent.ShowOutline())
+                    .AppendInterval(holdingTime)
+                    .Append(hintFingerRect.DOScale(1f, 0.05f).SetEase(Ease.InOutSine))
+                    .AppendCallback(() =>
+                        outlineCurrent.HideOutline())
+                    .AppendInterval(intervalBetweenAnimations)
+                    .SetLoops(-1, LoopType.Restart);
+            }
 
             currentHintIndex++;
             moveNextHint = false;
 
             yield return null;
         }
-
-        //for (int i = 0; i < hintObjTransfs.Count; i++)
-        //{
-        //    {
-        //        // Enable collider of the current hint object
-        //        var collider = hintObjTransfs[i].GetComponent<WorkingChildColliders>();
-        //        if (collider != null)
-        //        {
-        //            collider.SetAllColliders(hintObjTransfs[i], true);
-        //        }
-
-        //        // Set hint finger position
-        //        hintFingerRect.position = (Vector2)Camera.main.WorldToScreenPoint(hintObjTransfs[i].position);
-
-        //        // Get the OutlineHint component
-        //        outlineCurrent = hintObjTransfs[i].GetComponent<OutlineHint>();
-
-        //        // animation the hintFinger
-        //        Sequence hintSequence = DOTween.Sequence();
-        //        hintSequence.Append(hintFingerRect.DOScale(0.8f, 0.05f).SetEase(Ease.InOutSine))
-        //            .AppendCallback(outlineCurrent.ShowOutline)
-        //            .AppendInterval(holdingTime)
-        //            .Append(hintFingerRect.DOScale(1f, 0.05f).SetEase(Ease.InOutSine))
-        //            .AppendCallback(outlineCurrent.HideOutline)
-        //            .AppendInterval(intervalBetweenAnimations)
-        //            .SetLoops(-1, LoopType.Restart);
-
-        //        if (moveNextHint == true)
-        //        {
-        //            moveNextHint = false;
-        //            // kill current hintSequence
-        //            hintSequence.Kill();
-        //            i += 1;
-        //        }
-
-        //        yield return null;
-        //    }
-        //}
-    }    
-    //private IEnumerator StartHintLoop()
-    //{
-    //    Sequence hintSequence = DOTween.Sequence();
-    //    hintSequence.Append(hintTextRect.DOScale(0.8f, 0.05f).SetEase(Ease.InOutSine))
-    //        .AppendCallback(outlineHint.ShowOutline)
-    //        .AppendInterval(holdingTime)
-    //        .Append(hintTextRect.DOScale(1f, 0.05f).SetEase(Ease.InOutSine))
-    //        .AppendCallback(outlineHint.HideOutline)
-    //        .AppendInterval(intervalBetweenAnimations)
-    //        .SetLoops(-1, LoopType.Restart);
-
-    //    yield return hintSequence.WaitForKill(); // Keep the coroutine alive to later use yield return, actually not needed IEnumerator right now
-    //}    
+    }
 
     public void ShowHintInNextObject()
     {
         moveNextHint = true;
-    }    
+    }
+
+    // Retry the current level with hint
+    public void RetryLevelWithHint()
+    {
+        canStartHint = true;
+        Time.timeScale = 0f;
+        string currentSceneName = SceneManager.GetActiveScene().name;
+        SceneFader.Instance.FadeToScene(currentSceneName);
+    }
 }

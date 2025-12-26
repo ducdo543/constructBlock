@@ -16,6 +16,9 @@ public class GhostClick : MonoBehaviour, IPointerClickHandler
         // enable the real object when clicked
         realObject.GetComponent<RealObject>().EnableObject();
         gameObject.SetActive(false);
+
+        // hint UI
+        UIManager.Instance.ShowHintForNextObj();
     }
 }
     

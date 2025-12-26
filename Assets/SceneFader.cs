@@ -27,7 +27,7 @@ public class SceneFader : MonoBehaviour
     }
     private void Start()
     { 
-        // transparent at start
+        // transparent at start, looking at alpha
         fadeImage.color = new Color(0, 0, 0, 0);
 
         // inactive at start
@@ -93,12 +93,14 @@ public class SceneFader : MonoBehaviour
         op.allowSceneActivation = true;
 
         yield return null;
+        yield return null;
 
         // set the newly loaded scene as active
         SceneManager.SetActiveScene(SceneManager.GetSceneByName(sceneName));
         fadeImage.DOFade(0f, fadeTime).SetUpdate(true);
         yield return null; // wait a frame to ensure fadeImage start fading because DOTween is doing thing in the next frame
         yield return new WaitForSecondsRealtime(fadeTime);
+        Time.timeScale = 1f;
         gameObject.SetActive(false);
     }
 }

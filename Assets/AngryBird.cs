@@ -77,7 +77,7 @@ public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         trajectoryPreview.ClearTrajectory();
         circle.OnDisable();
 
-
+        UIManager.Instance.ShowHintForNextObj();
     }
 
     private Vector3 GetMouseWorldPos(PointerEventData eventData)

@@ -39,9 +39,6 @@ public class LoseUIController : MonoBehaviour
         StartCoroutine(ElementsFadeIn());
         yield return new WaitForSecondsRealtime(delayBeforeRetryLevel);
 
-        // kill DOTween animations
-        DOTween.KillAll(true);
-
 
         UIManager.Instance.RetryLevel();
     }
