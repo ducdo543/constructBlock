@@ -32,14 +32,7 @@ public class UIManager : MonoBehaviour
         loseUI.SetActive(true);
     }
 
-    // hintUI
-    public void CallHintUI()
-    {
-        if (hintUI != null)
-        {
-            hintUI.gameObject.SetActive(true);
-        }
-    }    
+    // hintUI 
     public void ShowHintForNextObj()
     {
         if (hintUI != null)

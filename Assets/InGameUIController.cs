@@ -5,12 +5,15 @@ using UnityEngine;
 
 public class InGameUIController : MonoBehaviour
 {
+    [SerializeField] private GameObject hintUI;
+    [SerializeField] private LimitedUseSO limitedUseSO;
     void Start()
     {
         // checking if hintUI can be started
         if (HintUIController.canStartHint)
         {
-            UIManager.Instance.hintUI.gameObject.SetActive(true);
+            hintUI.SetActive(true);
+            limitedUseSO.Consume();
             // reset the static variable canStartHint
             HintUIController.canStartHint = false;
         }

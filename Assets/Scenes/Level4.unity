@@ -3586,6 +3586,7 @@ GameObject:
   - component: {fileID: 2139506965}
   - component: {fileID: 2139506964}
   - component: {fileID: 2139506963}
+  - component: {fileID: 2139506966}
   m_Layer: 5
   m_Name: HintButton
   m_TagString: Untagged
@@ -3708,6 +3709,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139506961}
   m_CullTransparentMesh: 1
+--- !u!114 &2139506966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139506961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f395dc37e145b5342a7b660b43a077a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &82675385851907081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4257,6 +4270,11 @@ PrefabInstance:
       propertyPath: m_fontSize
       value: 165.95
       objectReference: {fileID: 0}
+    - target: {fileID: 5279178298677275256, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
+        type: 3}
+      propertyPath: hintUI
+      value: 
+      objectReference: {fileID: 803540915}
     - target: {fileID: 5329731284783540423, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
         type: 3}
       propertyPath: m_IsActive

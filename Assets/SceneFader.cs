@@ -92,8 +92,10 @@ public class SceneFader : MonoBehaviour
 
         op.allowSceneActivation = true;
 
-        yield return null;
-        yield return null;
+        while (!op.isDone)
+        {
+            yield return null;
+        }
 
         // set the newly loaded scene as active
         SceneManager.SetActiveScene(SceneManager.GetSceneByName(sceneName));
