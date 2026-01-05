@@ -3587,6 +3587,7 @@ GameObject:
   - component: {fileID: 2139506964}
   - component: {fileID: 2139506963}
   - component: {fileID: 2139506966}
+  - component: {fileID: 2139506967}
   m_Layer: 5
   m_Name: HintButton
   m_TagString: Untagged
@@ -3640,7 +3641,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.6377357, g: 0.6377357, b: 0.6377357, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -3718,9 +3719,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 2139506961}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f395dc37e145b5342a7b660b43a077a9, type: 3}
+  m_Script: {fileID: 11500000, guid: 08aa1989e996f9641a72d7f0dd1460d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  hintUI: {fileID: 803540915}
+  limitedUseSO: {fileID: 11400000, guid: adaaf30f7d1b83e4fbac0969c4468b6c, type: 2}
+  textNumberRemain: {fileID: 283934137}
+--- !u!225 &2139506967
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139506961}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!114 &82675385851907081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4275,6 +4291,17 @@ PrefabInstance:
       propertyPath: hintUI
       value: 
       objectReference: {fileID: 803540915}
+    - target: {fileID: 5279178298677275256, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
+        type: 3}
+      propertyPath: limitedUseSO
+      value: 
+      objectReference: {fileID: 11400000, guid: adaaf30f7d1b83e4fbac0969c4468b6c,
+        type: 2}
+    - target: {fileID: 5279178298677275256, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
+        type: 3}
+      propertyPath: numberUseButton
+      value: 
+      objectReference: {fileID: 2139506966}
     - target: {fileID: 5329731284783540423, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
         type: 3}
       propertyPath: m_IsActive

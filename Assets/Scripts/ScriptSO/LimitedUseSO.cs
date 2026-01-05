@@ -8,16 +8,16 @@ public class LimitedUseSO : ScriptableObject
     // actually we should use PlayerPrefs to get and save the number of uses remain,
     // but for simplicity, we just store it in this SO for now.
     [SerializeField] private int totalLimitedUses = 3;
-    private int numberOfLimitedUsesRemain;
-
-    private void Awake()
-    {
-        // Initialize number of uses remain
-        numberOfLimitedUsesRemain = totalLimitedUses;
-    }
+    private int numberOfLimitedUsesRemain = -1;
 
     public int GetNumberOfLimitedUsesRemain()
     {
+        // first time at Start(), numberOfLimitedUsesRemain = totalLimitedUses
+        if (numberOfLimitedUsesRemain == -1)
+        {
+            numberOfLimitedUsesRemain = totalLimitedUses;
+        }
+
         return numberOfLimitedUsesRemain;
     }
 
