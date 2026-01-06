@@ -12,7 +12,7 @@ public class ConfettiBinder : MonoBehaviour
     [Header("Target WinUI Controller")]
     public WinUIController winUIController;
 
-    public void OnValidate()
+    public void CheckOnValidate()
     {
         Camera cam = GameObject.FindGameObjectWithTag("UICamera")?.GetComponent<Camera>(); ;
         if (cam == null)

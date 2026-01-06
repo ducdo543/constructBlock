@@ -37,7 +37,9 @@ public class WinUIController : MonoBehaviour
         if (confettiBinder != null)
         {
             confettiBinder.winUIController = this;
-            confettiBinder.OnValidate();
+            //confettiBinder.CheckOnValidate();
+            // actually we don't need to use confettiBinder,
+            // just leave it here for later revision
         }
     }
     void Start()
@@ -133,3 +135,5 @@ public class WinUIController : MonoBehaviour
 //}
 
 //#endif
+
+

@@ -18,7 +18,7 @@ public class TextNumberButtonUpdate : MonoBehaviour
         // checking if hintUI can be started
         if (HintUIController.canStartHint)
         {
-            Debug.Log("Starting hint UI from TextNumberButtonUpdate");
+            
             hintUI.SetActive(true);
             limitedUseSO.Consume();
             // reset the static variable canStartHint
