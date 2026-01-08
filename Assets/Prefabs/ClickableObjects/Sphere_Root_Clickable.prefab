@@ -14,6 +14,9 @@ GameObject:
   - component: {fileID: 6454055064172317147}
   - component: {fileID: 1828808974634745847}
   - component: {fileID: 9016985500179749223}
+  - component: {fileID: 7601848524139770720}
+  - component: {fileID: 5355821978172102629}
+  - component: {fileID: 7621762535071119439}
   m_Layer: 0
   m_Name: GhostSphere
   m_TagString: Untagged
@@ -29,13 +32,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1230495424887052467}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.5391276, y: 1.4955062, z: -0.6050001}
-  m_LocalScale: {x: 1.4, y: 0.45, z: 1.3999999}
+  m_LocalScale: {x: 1.4, y: 1.4, z: 0.45}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3973459703857557569}
-  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3937653261739158496
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -65,6 +68,7 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 942365ee906220e4183c0b0de50edca5, type: 2}
+  - {fileID: 2100000, guid: 2bcaabffc4bcc3e4ea0a8093b1f37935, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -135,6 +139,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hightlightMaterial: {fileID: 2100000, guid: 5200ba8321211734f8f312372c717f96, type: 2}
+--- !u!114 &7601848524139770720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230495424887052467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67aee0d08d658034fb2da9f71dd640bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5355821978172102629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230495424887052467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 632fcc127546cab47afd7f44f9e01ece, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7621762535071119439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230495424887052467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67aee0d08d658034fb2da9f71dd640bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2241208758012043726
 GameObject:
   m_ObjectHideFlags: 0
@@ -145,7 +185,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3973459703857557569}
   m_Layer: 0
-  m_Name: Clickable_Sphere
+  m_Name: Sphere_Root_Clickable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -214,7 +254,7 @@ PositionConstraint:
   serializedVersion: 2
   m_Weight: 1
   m_TranslationAtRest: {x: 0.1587263, y: -0.79363585, z: 0}
-  m_TranslationOffset: {x: -1.3804013, y: -2.2936358, z: 0.61}
+  m_TranslationOffset: {x: -1.3804014, y: -2.2936358, z: 0.61}
   m_AffectTranslationX: 1
   m_AffectTranslationY: 1
   m_AffectTranslationZ: 1
@@ -272,13 +312,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3237642501170310641}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.5391276, y: 1.5, z: -0.61}
-  m_LocalScale: {x: 1.4, y: 0.45, z: 1.3999999}
+  m_LocalScale: {x: 1.4, y: 1.4, z: 0.45}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3973459703857557569}
-  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5445358057863936491
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -349,7 +389,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5000001
-  m_Height: 2
+  m_Height: 1
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!54 &6759552222774859512
@@ -377,7 +417,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 88
+  m_Constraints: 56
   m_CollisionDetection: 0
 --- !u!114 &1813770599942753942
 MonoBehaviour:

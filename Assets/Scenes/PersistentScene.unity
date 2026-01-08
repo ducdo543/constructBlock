@@ -1751,7 +1751,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1000
   m_TargetDisplay: 0
 --- !u!1 &2229739234850246416
 GameObject:
@@ -2056,21 +2056,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6838428219140120273
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8321417631008423235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b57e34d85fdee2e4a9ccc2a93f05ed3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  winUI: {fileID: 0}
-  loseUI: {fileID: 0}
-  hintUI: {fileID: 0}
 --- !u!1 &6846206546221986006
 GameObject:
   m_ObjectHideFlags: 0
@@ -2148,7 +2133,6 @@ GameObject:
   - component: {fileID: 2112489582895089922}
   - component: {fileID: 2786651202992335734}
   - component: {fileID: 7084904540250187950}
-  - component: {fileID: 6838428219140120273}
   m_Layer: 5
   m_Name: UISettingCanvas
   m_TagString: Untagged
