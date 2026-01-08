@@ -41,6 +41,10 @@ public class SceneFader : MonoBehaviour
 
     public void FadeToScene(string sceneName = null)
     {
+        // kill DOTween animations
+        DOTween.KillAll(true);
+
+
         gameObject.SetActive(true);
 
         if (fadeImage == null)

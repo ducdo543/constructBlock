@@ -44,8 +44,6 @@ public class UIManager : MonoBehaviour
     // Retry the current level
     public void RetryLevel()
     {
-        // kill DOTween animations
-        DOTween.KillAll(true);
 
         // reload the current scene
         Time.timeScale = 0f;
