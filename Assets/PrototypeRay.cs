@@ -4,15 +4,17 @@ using UnityEngine;
 
 
 [System.Serializable]
-public class PairOfPointer
+public struct PairOfPointer
 {
     public List<Transform> pointers;
 }
 
 public class PrototypeRay : MonoBehaviour
 {
-    [SerializeField] private List<PairOfPointer> listOfPairs = new List<PairOfPointer>();
-
+    public List<PairOfPointer> listOfPairs = new List<PairOfPointer>();
+    // still need ListOfPairs even we have multiple RayCastGroups,
+    // because 4 RayCastGroups means we need all 4 to be winnable, 
+    // but just 1 PairOfPointer (don't need all Pair) in each RayCastGroup is enough for that RayCastGroup to be winnable.
     public enum Direction
     {
         Up,
@@ -21,15 +23,15 @@ public class PrototypeRay : MonoBehaviour
         Right
     }
 
-    [SerializeField] private Direction direction;
+    public Direction direction;
 
-    [SerializeField] private LayerMask layerMask;
+    public LayerMask layerMask;
 
-    [SerializeField][Min(0.03f)] private float rayDistance;
+    [Min(0.03f)] public float rayDistance;
 
     private float offSetX = 0f;
     private float offSetY = 0f;
-    private Vector3 halfExtents;
+    private Vector3 halfExtents; //length of raycast using in BoxCast() built-in method
     private Vector3 dir;
     private Vector3 offset;
     private bool winnable = true;
