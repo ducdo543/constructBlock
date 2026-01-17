@@ -13,7 +13,7 @@ public class EditRaycastsBuilder : MonoBehaviour
 
     public void Build()
     {
-        //Clear();
+        Clear();
 
         foreach (var groupData in data.groups)
         {

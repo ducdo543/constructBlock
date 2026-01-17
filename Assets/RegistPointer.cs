@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[ExecuteAlways]
 public class RegistPointer : MonoBehaviour
 {
     [SerializeField]
@@ -13,13 +14,17 @@ public class RegistPointer : MonoBehaviour
         Regist();
     }
 
-    private void Reset()
+    private void OnEnable()
     {
         Regist();
     }
 
     public void Regist()
     {
+        if (transform.parent == null)
+        {
+            return;
+        }
         parentObj = transform.parent.gameObject;
 
         PrototypeRay prototypeRay = parentObj.GetComponent<PrototypeRay>();

@@ -24,13 +24,18 @@ public class EditRaycastsInfo : MonoBehaviour
             groupData.direction = prototypeRay.direction;
             groupData.layerMask = prototypeRay.layerMask;
             groupData.rayDistance = prototypeRay.rayDistance;
-            groupData.listOfPairs = new List<PairOfPointer>(prototypeRay.listOfPairs); // Deep copy of listOfPairs
+            //deep copy of listOfPairs
+            groupData.listOfPairs = new List<PairOfPointer>();
 
-            // debug log
-            foreach (var pair in groupData.listOfPairs)
+            foreach (var sourcePair in prototypeRay.listOfPairs)
             {
-                Debug.Log($"Pair has {pair.pointers.Count} pointers.");
+                PairOfPointer newPair = sourcePair;
+                newPair.pointers = new List<Transform>(); // NEW list
+
+                groupData.listOfPairs.Add(newPair);
             }
+            
+
 
             data.groups.Add(groupData);
         }
