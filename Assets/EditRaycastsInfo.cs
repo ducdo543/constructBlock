@@ -26,6 +26,12 @@ public class EditRaycastsInfo : MonoBehaviour
             groupData.rayDistance = prototypeRay.rayDistance;
             groupData.listOfPairs = new List<PairOfPointer>(prototypeRay.listOfPairs); // Deep copy of listOfPairs
 
+            // debug log
+            foreach (var pair in groupData.listOfPairs)
+            {
+                Debug.Log($"Pair has {pair.pointers.Count} pointers.");
+            }
+
             data.groups.Add(groupData);
         }
 #if UNITY_EDITOR

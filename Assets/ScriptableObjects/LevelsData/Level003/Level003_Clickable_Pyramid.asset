@@ -18,6 +18,7 @@ MonoBehaviour:
     listOfPairs:
     - pointers:
       - {fileID: 0}
+      - {fileID: 0}
     direction: 2
     layerMask:
       serializedVersion: 2

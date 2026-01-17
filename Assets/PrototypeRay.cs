@@ -44,6 +44,21 @@ public class PrototypeRay : MonoBehaviour
         halfExtents = new Vector3(0.00001f, 0.00001f, 1f);
         dir = GetDirection(direction);
         offset = new Vector3(offSetX, offSetY, 0f);
+
+        // regist all children pointers automatically again 
+        // clear previous regist first
+        foreach (PairOfPointer pair in listOfPairs)
+        {
+            pair.pointers.Clear();
+        }
+        foreach (Transform child in transform)
+        {
+            RegistPointer registPointer = child.GetComponent<RegistPointer>();
+            if (registPointer != null)
+            {
+                registPointer.Regist();
+            }
+        }
     }
 
     private void Update()
@@ -87,7 +102,7 @@ public class PrototypeRay : MonoBehaviour
     private bool CheckHitFivePointer(Transform pointer1, Transform pointer2)
     {
         int count = 0;
-        // create 10 pointers between pointer1 and pointer2
+        // create 5 pointers between pointer1 and pointer2
         for (int i = 0; i < 5; i++)
         {
             Vector3 pos = Vector3.Lerp(pointer1.position, pointer2.position, i / 4f);
@@ -148,6 +163,26 @@ public class PrototypeRay : MonoBehaviour
             offSetX = 0.02f;
         }
     }
+
+    public void PointerRegistry(Transform pointerTransf, int indexPair)
+    {
+        var pointers = listOfPairs[indexPair].pointers;
+
+        // Remove duplicates, keep one
+        for (int i = pointers.Count - 1; i >= 0; i--)
+        {
+            if (pointers[i] == pointerTransf && i != pointers.IndexOf(pointerTransf))
+            {
+                pointers.RemoveAt(i);
+            }
+        }
+
+        // Add if missing
+        if (!pointers.Contains(pointerTransf))
+        {
+            pointers.Add(pointerTransf);
+        }
+    }    
 
     private void OnDrawGizmos()
     {
