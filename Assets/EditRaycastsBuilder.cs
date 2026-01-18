@@ -11,6 +11,12 @@ public class EditRaycastsBuilder : MonoBehaviour
 
     [SerializeField] private RayCastDataSO data;
 
+    // deactivate EditRayCastGroupRoot and set active real RayCastGroupRoot when playing
+    private void Awake()
+    {
+        gameObject.SetActive(false);
+        rayCastGroupRoot.gameObject.SetActive(true);
+    }
     public void Build()
     {
         Clear();
@@ -23,7 +29,17 @@ public class EditRaycastsBuilder : MonoBehaviour
             prototypeRay.direction = groupData.direction;
             prototypeRay.layerMask = groupData.layerMask;
             prototypeRay.rayDistance = groupData.rayDistance;
-            prototypeRay.listOfPairs = new List<PairOfPointer>(groupData.listOfPairs); // Deep copy of listOfPairs
+            //deep copy of listOfPairs
+            prototypeRay.listOfPairs = new List<PairOfPointer>();
+
+            foreach (var sourcePair in groupData.listOfPairs)
+            {
+                PairOfPointer newPair = sourcePair;
+                newPair.pointers = new List<Transform>(); // NEW list
+
+                prototypeRay.listOfPairs.Add(newPair);
+            }
+
 
             foreach (var localPos in groupData.pointerLocalPositions)
             {

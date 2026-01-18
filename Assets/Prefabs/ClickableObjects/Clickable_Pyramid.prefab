@@ -159,6 +159,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6812356009583953525}
+  - component: {fileID: 6591840763114596337}
+  - component: {fileID: 8479472034790582278}
   m_Layer: 7
   m_Name: EditRayCastGroupRoot
   m_TagString: Untagged
@@ -181,6 +183,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3020255427771904825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6591840763114596337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1543577030106085110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 288e1af45869df04f869d9910ca03e62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 0}
+--- !u!114 &8479472034790582278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1543577030106085110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 759e64c0b04f96e4ea28aad62deb626d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rayCastGroupRoot: {fileID: 0}
+  rayCastGroupPrefab: {fileID: 0}
+  pointerPrefab: {fileID: 0}
+  data: {fileID: 0}
 --- !u!1 &3824674069311173749
 GameObject:
   m_ObjectHideFlags: 0
@@ -330,7 +361,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &496712214758772220
 Transform:
   m_ObjectHideFlags: 0
