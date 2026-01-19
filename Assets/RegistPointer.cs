@@ -5,22 +5,30 @@ using UnityEngine;
 [ExecuteAlways]
 public class RegistPointer : MonoBehaviour
 {
-    [SerializeField]
-    [Range(0, 10)] int pairIndexBelongTo = 0;
+    //[SerializeField]
+    //[Range(0, 10)] int pairIndexBelongTo = 0;
+    [SerializeField] List<int> pairIndicesBelongTo = new List<int>();
 
     private GameObject parentObj;
     private void OnValidate()
     {
-        Regist();
+        AddAllChildrenToPair();
+
     }
 
     private void OnEnable()
     {
-        Regist();
+        AddAllChildrenToPair();
     }
 
-    public void Regist()
+    private void AddAllChildrenToPair()
     {
+        // the default of the first Index in the List is 0
+        if (pairIndicesBelongTo.Count == 0)
+        {
+            pairIndicesBelongTo.Add(0);
+        }
+
         if (transform.parent == null)
         {
             return;
@@ -28,13 +36,11 @@ public class RegistPointer : MonoBehaviour
         parentObj = transform.parent.gameObject;
 
         PrototypeRay prototypeRay = parentObj.GetComponent<PrototypeRay>();
-        if (prototypeRay != null)
-        {
-            if (pairIndexBelongTo < prototypeRay.listOfPairs.Count)
-            {
-                prototypeRay.PointerRegistry(this.gameObject.transform, pairIndexBelongTo);
-            }
-        }
-
+        prototypeRay.AddingAllChildrenToPair();
     }    
+
+    public List<int> GetPairIndicesBelongTo()
+    {
+        return pairIndicesBelongTo;
+    }
 }

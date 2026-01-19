@@ -752,7 +752,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4baacda064e22ff409ecbb4c807f8d16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pairIndexBelongTo: 0
+  pairIndicesBelongTo: 00000000
 --- !u!1 &887186012
 GameObject:
   m_ObjectHideFlags: 0
@@ -1629,7 +1629,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4baacda064e22ff409ecbb4c807f8d16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pairIndexBelongTo: 2
+  pairIndicesBelongTo: 0200000003000000
 --- !u!4 &1993955780640145445 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1286385931485476291, guid: ea039bc502b38544da12b5f512a71cdb,
@@ -1712,7 +1712,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4baacda064e22ff409ecbb4c807f8d16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pairIndexBelongTo: 1
+  pairIndicesBelongTo: 0100000002000000
 --- !u!1 &7146647017344981181
 GameObject:
   m_ObjectHideFlags: 0
@@ -1742,7 +1742,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4baacda064e22ff409ecbb4c807f8d16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pairIndexBelongTo: 0
+  pairIndicesBelongTo: 0000000001000000
 --- !u!4 &9108574342080226585
 Transform:
   m_ObjectHideFlags: 0
@@ -1770,7 +1770,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4baacda064e22ff409ecbb4c807f8d16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pairIndexBelongTo: 3
+  pairIndicesBelongTo: 0300000000000000
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

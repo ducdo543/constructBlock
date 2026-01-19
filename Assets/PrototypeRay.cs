@@ -45,20 +45,9 @@ public class PrototypeRay : MonoBehaviour
         dir = GetDirection(direction);
         offset = new Vector3(offSetX, offSetY, 0f);
 
-        // regist all children pointers automatically again 
-        // clear previous regist first
-        foreach (PairOfPointer pair in listOfPairs)
-        {
-            pair.pointers.Clear();
-        }
-        foreach (Transform child in transform)
-        {
-            RegistPointer registPointer = child.GetComponent<RegistPointer>();
-            if (registPointer != null)
-            {
-                registPointer.Regist();
-            }
-        }
+        AddingAllChildrenToPair();
+
+        
     }
 
     private void Update()
@@ -164,23 +153,36 @@ public class PrototypeRay : MonoBehaviour
         }
     }
 
-    public void PointerRegistry(Transform pointerTransf, int indexPair)
+    public void AddingAllChildrenToPair()
     {
-        var pointers = listOfPairs[indexPair].pointers;
-
-        // Remove duplicates, keep one
-        for (int i = pointers.Count - 1; i >= 0; i--)
+        // clear previous regist first
+        foreach (PairOfPointer pair in listOfPairs)
         {
-            if (pointers[i] == pointerTransf && i != pointers.IndexOf(pointerTransf))
-            {
-                pointers.RemoveAt(i);
-            }
+            pair.pointers.Clear();
         }
-
-        // Add if missing
-        if (!pointers.Contains(pointerTransf))
+        foreach (Transform child in transform)
         {
-            pointers.Add(pointerTransf);
+            RegistPointer registPointer = child.GetComponent<RegistPointer>();
+            if (registPointer == null)
+            {
+                return;
+            }
+
+            List<int> pairIndices = registPointer.GetPairIndicesBelongTo();
+            foreach (int index in pairIndices)
+            {
+                if (index < 0 || index >= listOfPairs.Count)
+                {
+                    Debug.LogWarning($"Index {index} of pointer is out of range for listOfPairs.");
+                    continue;
+                }
+                var pointers = listOfPairs[index].pointers;
+                // Add if missing
+                if (!pointers.Contains(child))
+                {
+                    pointers.Add(child);
+                }
+            }
         }
     }    
 
