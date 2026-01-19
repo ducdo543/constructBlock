@@ -7,6 +7,7 @@ using UnityEditor;
 public class RayCastGroupData
 {
     public List<Vector3> pointerLocalPositions;
+    public List<List<int>> pointersPairIndices;
     public List<PairOfPointer> listOfPairs;
     public PrototypeRay.Direction direction;
     public LayerMask layerMask;

@@ -1723,6 +1723,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3108792113037801856}
   - component: {fileID: 7146647017344981182}
+  - component: {fileID: 7146647017344981183}
   m_Layer: 0
   m_Name: Pointer
   m_TagString: Untagged
@@ -1743,6 +1744,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pairIndicesBelongTo: 0000000001000000
+--- !u!114 &7146647017344981183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7146647017344981181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 051605ac9e02b1949a2e706fff3ee751, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &9108574342080226585
 Transform:
   m_ObjectHideFlags: 0

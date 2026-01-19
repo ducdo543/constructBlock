@@ -2,12 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable]
 [ExecuteAlways]
-public class RegistPointer : MonoBehaviour
+public class RegistPointer: MonoBehaviour
 {
-    //[SerializeField]
-    //[Range(0, 10)] int pairIndexBelongTo = 0;
-    [SerializeField] List<int> pairIndicesBelongTo = new List<int>();
+    
+    public List<int> pairIndicesBelongTo;
 
     private GameObject parentObj;
     private void OnValidate()
