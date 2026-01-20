@@ -23,7 +23,7 @@ public class EditRaycastsBuilder : MonoBehaviour
 
         foreach (var groupData in data.groups)
         {
-            GameObject groupObj = Instantiate(rayCastGroupPrefab, rayCastGroupRoot);
+            GameObject groupObj = (GameObject)PrefabUtility.InstantiatePrefab(rayCastGroupPrefab, rayCastGroupRoot);
 
             PrototypeRay prototypeRay = groupObj.GetComponent<PrototypeRay>();
             prototypeRay.direction = groupData.direction;
@@ -43,7 +43,7 @@ public class EditRaycastsBuilder : MonoBehaviour
             // generate pointers
             foreach (var localPos in groupData.pointerLocalPositions)
             {
-                GameObject pointerObj = Instantiate(pointerPrefab, groupObj.transform);
+                GameObject pointerObj = (GameObject)PrefabUtility.InstantiatePrefab(pointerPrefab, groupObj.transform);
                 pointerObj.transform.localPosition = localPos;
             }
 
