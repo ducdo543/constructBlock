@@ -10,6 +10,7 @@ public class RegistPointer: MonoBehaviour
     public List<int> pairIndicesBelongTo;
 
     private GameObject parentObj;
+
     private void OnValidate()
     {
         AddAllChildrenToPair();
