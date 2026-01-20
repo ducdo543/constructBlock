@@ -4,10 +4,17 @@ using UnityEngine;
 using UnityEditor;
 
 [System.Serializable]
+public struct PointerPairIndices
+{
+    public List<int> pairIndices;
+}
+
+
+[System.Serializable]
 public class RayCastGroupData
 {
     public List<Vector3> pointerLocalPositions;
-    public List<List<int>> pointersPairIndices;
+    public List<PointerPairIndices> pointersPairIndices;
     public List<PairOfPointer> listOfPairs;
     public PrototypeRay.Direction direction;
     public LayerMask layerMask;

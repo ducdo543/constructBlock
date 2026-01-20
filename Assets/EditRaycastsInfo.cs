@@ -14,7 +14,7 @@ public class EditRaycastsInfo : MonoBehaviour
         {
             var groupData = new RayCastGroupData();
             groupData.pointerLocalPositions = new List<Vector3>();
-            groupData.pointersPairIndices = new List<List<int>>();
+            groupData.pointersPairIndices = new List<PointerPairIndices>();
 
             foreach (Transform pointer in group)
             {
@@ -24,9 +24,11 @@ public class EditRaycastsInfo : MonoBehaviour
                 RegistPointer registPointer = pointer.GetComponent<RegistPointer>();
                 if (registPointer != null)
                 {
-                    List<int> pairIndices = new List<int>(registPointer.pairIndicesBelongTo);
+                    PointerPairIndices pointerPairIndices = new PointerPairIndices();
+                    pointerPairIndices.pairIndices = new List<int>(registPointer.GetPairIndicesBelongTo());
+
                     // store pairIndices in groupData
-                    groupData.pointersPairIndices.Add(pairIndices);
+                    groupData.pointersPairIndices.Add(pointerPairIndices);
                 }
             }
 

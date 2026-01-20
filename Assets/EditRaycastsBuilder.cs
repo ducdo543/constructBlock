@@ -40,11 +40,27 @@ public class EditRaycastsBuilder : MonoBehaviour
                 prototypeRay.listOfPairs.Add(newPair);
             }
 
-
+            // generate pointers
             foreach (var localPos in groupData.pointerLocalPositions)
             {
                 GameObject pointerObj = Instantiate(pointerPrefab, groupObj.transform);
                 pointerObj.transform.localPosition = localPos;
+            }
+
+            // assign pairIndices to registPointer
+            List<PointerPairIndices> pointersPairIndicesDeepCopy = new List<PointerPairIndices>(groupData.pointersPairIndices);
+            for (int i = 0; i < groupObj.transform.childCount; i++)
+            {
+                Transform pointerTransform = groupObj.transform.GetChild(i);
+                RegistPointer registPointer = pointerTransform.GetComponent<RegistPointer>();
+                if (registPointer != null && i < groupData.pointersPairIndices.Count)
+                {
+                    pointersPairIndicesDeepCopy[i] = groupData.pointersPairIndices[i];
+                    List<int> pairIndicesDeepCopy = new List<int>(pointersPairIndicesDeepCopy[i].pairIndices);
+                    registPointer.SetPairIndicesBelongTo(pairIndicesDeepCopy);
+                    // calling AddingAllChildrenToPair to update PrototypeRay's listOfPairs
+                    prototypeRay.AddingAllChildrenToPair();
+                }
             }
         }
 

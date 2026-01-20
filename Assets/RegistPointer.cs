@@ -43,4 +43,9 @@ public class RegistPointer: MonoBehaviour
     {
         return pairIndicesBelongTo;
     }
+
+    public void SetPairIndicesBelongTo(List<int> indices)
+    {
+        pairIndicesBelongTo = indices;
+    }
 }
