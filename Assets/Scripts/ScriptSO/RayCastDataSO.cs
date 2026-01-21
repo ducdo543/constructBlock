@@ -24,5 +24,5 @@ public class RayCastGroupData
 [CreateAssetMenu(fileName = "RayCastDataSO", menuName = "ScriptableObjects/RayCastDataSO", order = 1)]
 public class RayCastDataSO : ScriptableObject
 {
-    public List<RayCastGroupData> groups;
+    public List<RayCastGroupData> groups = new List<RayCastGroupData>();
 }
