@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   groups:
   - pointerLocalPositions:
-    - {x: 1.3804009, y: 1.5891421, z: -0.65999997}
+    - {x: 0, y: -0.7044938, z: 0}
     pointersPairIndices:
     - pairIndices: 00000000
     listOfPairs:
