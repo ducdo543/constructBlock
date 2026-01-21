@@ -387,7 +387,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8182670142503654097}
   m_Layer: 0
-  m_Name: Clickable_Pyramid
+  m_Name: Pyramid_Root_Clickable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

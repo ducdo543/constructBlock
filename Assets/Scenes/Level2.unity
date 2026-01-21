@@ -891,6 +891,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 343506699388058049, guid: b16892059a5ea1d4c81eafbfe30ed841,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 420965814983753915, guid: b16892059a5ea1d4c81eafbfe30ed841,
         type: 3}
       propertyPath: data
@@ -1007,6 +1012,31 @@ PrefabInstance:
     - target: {fileID: 6549071597754310619, guid: b16892059a5ea1d4c81eafbfe30ed841,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077269153286071868, guid: b16892059a5ea1d4c81eafbfe30ed841,
+        type: 3}
+      propertyPath: m_TranslationAtRest.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077269153286071868, guid: b16892059a5ea1d4c81eafbfe30ed841,
+        type: 3}
+      propertyPath: m_TranslationAtRest.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077269153286071868, guid: b16892059a5ea1d4c81eafbfe30ed841,
+        type: 3}
+      propertyPath: m_TranslationOffset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077269153286071868, guid: b16892059a5ea1d4c81eafbfe30ed841,
+        type: 3}
+      propertyPath: m_TranslationOffset.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077269153286071868, guid: b16892059a5ea1d4c81eafbfe30ed841,
+        type: 3}
+      propertyPath: m_TranslationOffset.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8276549703209946708, guid: b16892059a5ea1d4c81eafbfe30ed841,
