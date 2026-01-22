@@ -935,36 +935,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sphere_Blue_Clickable Variant
       objectReference: {fileID: 0}
-    - target: {fileID: 5168596332664392206, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5168596332664392206, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: m_TranslationAtRest.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5168596332664392206, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: m_TranslationAtRest.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5168596332664392206, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: m_TranslationOffset.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5168596332664392206, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: m_TranslationOffset.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5168596332664392206, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: m_TranslationOffset.z
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7872373986958636009, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1591,31 +1561,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 74ae3b7efed6aa14c81f990200e37a7c,
         type: 2}
-    - target: {fileID: 3842724064939254671, guid: 71e3d1720ee3419489e351540e3a76a3,
-        type: 3}
-      propertyPath: m_TranslationAtRest.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3842724064939254671, guid: 71e3d1720ee3419489e351540e3a76a3,
-        type: 3}
-      propertyPath: m_TranslationAtRest.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3842724064939254671, guid: 71e3d1720ee3419489e351540e3a76a3,
-        type: 3}
-      propertyPath: m_TranslationOffset.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3842724064939254671, guid: 71e3d1720ee3419489e351540e3a76a3,
-        type: 3}
-      propertyPath: m_TranslationOffset.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3842724064939254671, guid: 71e3d1720ee3419489e351540e3a76a3,
-        type: 3}
-      propertyPath: m_TranslationOffset.z
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4116471440653574086, guid: 71e3d1720ee3419489e351540e3a76a3,
         type: 3}
       propertyPath: data
