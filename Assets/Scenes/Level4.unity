@@ -907,23 +907,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: aaf1ca6bda150954da04943b3d3e704f,
         type: 2}
-    - target: {fileID: 3635849282558340233, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: pointerPrefab
-      value: 
-      objectReference: {fileID: 1321834953054025647, guid: fd754631ed62c394bb0ea3891f5342dd,
-        type: 3}
-    - target: {fileID: 3635849282558340233, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: rayCastGroupRoot
-      value: 
-      objectReference: {fileID: 867798876}
-    - target: {fileID: 3635849282558340233, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: rayCastGroupPrefab
-      value: 
-      objectReference: {fileID: 161804759545023608, guid: 7ed02082017470b4a9daae20f11d48f0,
-        type: 3}
     - target: {fileID: 4802591693878841186, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
         type: 3}
       propertyPath: data
@@ -1567,23 +1550,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 74ae3b7efed6aa14c81f990200e37a7c,
         type: 2}
-    - target: {fileID: 4116471440653574086, guid: 71e3d1720ee3419489e351540e3a76a3,
-        type: 3}
-      propertyPath: pointerPrefab
-      value: 
-      objectReference: {fileID: 1321834953054025647, guid: fd754631ed62c394bb0ea3891f5342dd,
-        type: 3}
-    - target: {fileID: 4116471440653574086, guid: 71e3d1720ee3419489e351540e3a76a3,
-        type: 3}
-      propertyPath: rayCastGroupRoot
-      value: 
-      objectReference: {fileID: 4197891666153701646}
-    - target: {fileID: 4116471440653574086, guid: 71e3d1720ee3419489e351540e3a76a3,
-        type: 3}
-      propertyPath: rayCastGroupPrefab
-      value: 
-      objectReference: {fileID: 161804759545023608, guid: 7ed02082017470b4a9daae20f11d48f0,
-        type: 3}
     - target: {fileID: 5269739839734678082, guid: 71e3d1720ee3419489e351540e3a76a3,
         type: 3}
       propertyPath: m_Name

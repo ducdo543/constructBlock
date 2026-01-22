@@ -302,23 +302,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 83bd0722dfe0ad245927070691aef697,
         type: 2}
-    - target: {fileID: 5426686058821843062, guid: 98d744fff01319c4c97e6b40a67323a7,
-        type: 3}
-      propertyPath: pointerPrefab
-      value: 
-      objectReference: {fileID: 1321834953054025647, guid: fd754631ed62c394bb0ea3891f5342dd,
-        type: 3}
-    - target: {fileID: 5426686058821843062, guid: 98d744fff01319c4c97e6b40a67323a7,
-        type: 3}
-      propertyPath: rayCastGroupRoot
-      value: 
-      objectReference: {fileID: 496712215675535504}
-    - target: {fileID: 5426686058821843062, guid: 98d744fff01319c4c97e6b40a67323a7,
-        type: 3}
-      propertyPath: rayCastGroupPrefab
-      value: 
-      objectReference: {fileID: 161804759545023608, guid: 7ed02082017470b4a9daae20f11d48f0,
-        type: 3}
     - target: {fileID: 5669961609506902227, guid: 98d744fff01319c4c97e6b40a67323a7,
         type: 3}
       propertyPath: m_Name
@@ -1932,23 +1915,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 6c494e16077008645818312225d23627,
         type: 2}
-    - target: {fileID: 420965814983753915, guid: b16892059a5ea1d4c81eafbfe30ed841,
-        type: 3}
-      propertyPath: pointerPrefab
-      value: 
-      objectReference: {fileID: 1321834953054025647, guid: fd754631ed62c394bb0ea3891f5342dd,
-        type: 3}
-    - target: {fileID: 420965814983753915, guid: b16892059a5ea1d4c81eafbfe30ed841,
-        type: 3}
-      propertyPath: rayCastGroupRoot
-      value: 
-      objectReference: {fileID: 3267100177989726911}
-    - target: {fileID: 420965814983753915, guid: b16892059a5ea1d4c81eafbfe30ed841,
-        type: 3}
-      propertyPath: rayCastGroupPrefab
-      value: 
-      objectReference: {fileID: 161804759545023608, guid: 7ed02082017470b4a9daae20f11d48f0,
-        type: 3}
     - target: {fileID: 649532184201885704, guid: b16892059a5ea1d4c81eafbfe30ed841,
         type: 3}
       propertyPath: m_LocalPosition.y

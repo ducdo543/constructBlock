@@ -208,9 +208,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 759e64c0b04f96e4ea28aad62deb626d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rayCastGroupRoot: {fileID: 0}
-  rayCastGroupPrefab: {fileID: 0}
-  pointerPrefab: {fileID: 0}
+  rayCastGroupRoot: {fileID: 496712214758772220}
+  rayCastGroupPrefab: {fileID: 161804759545023608, guid: 7ed02082017470b4a9daae20f11d48f0,
+    type: 3}
+  pointerPrefab: {fileID: 1321834953054025647, guid: fd754631ed62c394bb0ea3891f5342dd,
+    type: 3}
   data: {fileID: 0}
 --- !u!1 &3824674069311173749
 GameObject:

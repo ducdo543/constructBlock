@@ -355,23 +355,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: a71a79ef92910ad48a28700b070de66a,
         type: 2}
-    - target: {fileID: 3635849282558340233, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: pointerPrefab
-      value: 
-      objectReference: {fileID: 1321834953054025647, guid: fd754631ed62c394bb0ea3891f5342dd,
-        type: 3}
-    - target: {fileID: 3635849282558340233, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: rayCastGroupRoot
-      value: 
-      objectReference: {fileID: 4860076182325812711}
-    - target: {fileID: 3635849282558340233, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
-        type: 3}
-      propertyPath: rayCastGroupPrefab
-      value: 
-      objectReference: {fileID: 161804759545023608, guid: 7ed02082017470b4a9daae20f11d48f0,
-        type: 3}
     - target: {fileID: 3703878644992759283, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
         type: 3}
       propertyPath: m_IsActive
@@ -1429,23 +1412,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 7a701e6d6e3a7bb41b06afb4c2a485e5,
         type: 2}
-    - target: {fileID: 420965814983753915, guid: b16892059a5ea1d4c81eafbfe30ed841,
-        type: 3}
-      propertyPath: pointerPrefab
-      value: 
-      objectReference: {fileID: 1321834953054025647, guid: fd754631ed62c394bb0ea3891f5342dd,
-        type: 3}
-    - target: {fileID: 420965814983753915, guid: b16892059a5ea1d4c81eafbfe30ed841,
-        type: 3}
-      propertyPath: rayCastGroupRoot
-      value: 
-      objectReference: {fileID: 3267100178126611984}
-    - target: {fileID: 420965814983753915, guid: b16892059a5ea1d4c81eafbfe30ed841,
-        type: 3}
-      propertyPath: rayCastGroupPrefab
-      value: 
-      objectReference: {fileID: 161804759545023608, guid: 7ed02082017470b4a9daae20f11d48f0,
-        type: 3}
     - target: {fileID: 649532184201885704, guid: b16892059a5ea1d4c81eafbfe30ed841,
         type: 3}
       propertyPath: m_LocalRotation.x
