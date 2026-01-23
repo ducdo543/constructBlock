@@ -195,12 +195,12 @@ public class PrototypeRay : MonoBehaviour
             if (eachPair.pointers == null || eachPair.pointers.Count == 0)
                 continue;
 
-            // Một pointer → chỉ vẽ 1 boxcast
+            // 1 pointer → just draw 1 boxcast
             if (eachPair.pointers.Count == 1)
             {
                 DrawBoxCast(eachPair.pointers[0].position);
             }
-            // Hai pointer → vẽ nhiều boxcast dọc theo đoạn nối
+            // 2 pointers → draw multiple boxcasts along the line of connection
             else if (eachPair.pointers.Count == 2)
             {
                 Transform p1 = eachPair.pointers[0];
@@ -218,13 +218,14 @@ public class PrototypeRay : MonoBehaviour
 
     private void DrawBoxCast(Vector3 pos)
     {
+        // actually, these lines don't form into a boxcast, just for visualizing in editor
         Vector3 origin = pos - offset;
 
-        // Vẽ ray
+        // draw ray
         Gizmos.color = Color.red;
         Gizmos.DrawLine(origin, origin + dir * rayDistance);
 
-        // Vẽ box (phải reset matrix cho mỗi box)
+        // draw box (need to reset matrix for each box)
         Gizmos.matrix = Matrix4x4.identity;
         Gizmos.DrawWireCube(origin, halfExtents * 2);
     }

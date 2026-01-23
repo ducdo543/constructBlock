@@ -15,6 +15,10 @@ public class EditRaycastsBuilder : MonoBehaviour
     private void Awake()
     {
         gameObject.SetActive(false);
+        if (rayCastGroupRoot == null)
+        {
+            return;
+        }
         rayCastGroupRoot.gameObject.SetActive(true);
     }
     public void Build()

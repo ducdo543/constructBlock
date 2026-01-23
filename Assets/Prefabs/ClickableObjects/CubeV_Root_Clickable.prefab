@@ -477,7 +477,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7997760752044545044}
   m_Layer: 0
-  m_Name: Clickable_CubeV
+  m_Name: CubeV_Root_Clickable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
