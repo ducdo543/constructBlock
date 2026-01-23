@@ -6,7 +6,8 @@ using TMPro;
 public class UITypeWriterEffect : MonoBehaviour
 {
     public TMP_Text tmp;
-    public string fullText;
+    public List<string> winMesseges;
+    private string fullText;
     public float popDuration = 0.1f;
 
     [SerializeField]
@@ -18,6 +19,7 @@ public class UITypeWriterEffect : MonoBehaviour
         );
     public IEnumerator TypeWriterEffect()
     {
+        fullText = winMesseges[Random.Range(0, winMesseges.Count)];
         tmp.text = fullText;
         tmp.maxVisibleCharacters = 0;
         for (int i = 0; i < fullText.Length; i++)

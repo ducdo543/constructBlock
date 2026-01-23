@@ -122,6 +122,12 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &34031086 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3754966365011666995, guid: b16892059a5ea1d4c81eafbfe30ed841,
+    type: 3}
+  m_PrefabInstance: {fileID: 1520317687}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &92363752
 GameObject:
   m_ObjectHideFlags: 0
@@ -903,6 +909,12 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1704786255}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &628735803 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 269900996233151489, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
+    type: 3}
+  m_PrefabInstance: {fileID: 207054188}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &738585677
 GameObject:
   m_ObjectHideFlags: 0
@@ -1801,6 +1813,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 774489962242685308, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
+        type: 3}
+      propertyPath: hintObjTransfs.Array.data[0]
+      value: 
+      objectReference: {fileID: 34031086}
+    - target: {fileID: 774489962242685308, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
+        type: 3}
+      propertyPath: hintObjTransfs.Array.data[1]
+      value: 
+      objectReference: {fileID: 628735803}
     - target: {fileID: 5085761869148105122, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
         type: 3}
       propertyPath: m_Pivot.x

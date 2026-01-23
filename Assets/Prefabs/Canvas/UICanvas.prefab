@@ -35,7 +35,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 337}
-  m_SizeDelta: {x: 238.3, y: 108}
+  m_SizeDelta: {x: 373.3, y: 232.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1019366651388563020
 CanvasRenderer:
@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Level5
+  m_text: Level Completed
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 52d47738fe940ec4e8cfe2b9d5c76b05, type: 2}
   m_sharedMaterial: {fileID: -3818370286903046952, guid: 52d47738fe940ec4e8cfe2b9d5c76b05,
@@ -93,7 +93,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 88.5
+  m_fontSize: 83.4
   m_fontSizeBase: 80.14
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -8407,7 +8407,7 @@ ParticleSystemRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6253882149426172658}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -13631,7 +13631,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 143}
+  m_AnchoredPosition: {x: 0, y: 60}
   m_SizeDelta: {x: 238.3, y: 108}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3667940283703296939
@@ -13745,7 +13745,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tmp: {fileID: 4884254507431961097}
-  fullText: FANTASTIC!!
+  winMesseges:
+  - FANTASTIC!!
+  - GENIUS!!
+  - EXCELLENT!!
+  - MARVELOUS!!
   popDuration: 0.03
   scaleCurve:
     serializedVersion: 2
