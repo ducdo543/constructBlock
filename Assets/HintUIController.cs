@@ -153,7 +153,7 @@ public class HintUIController : MonoBehaviour
     public void RetryLevelWithHint()
     {
         canStartHint = true;
-        Time.timeScale = 0f;
+        TimeManager.Instance.RequestInScenePause();
         string currentSceneName = SceneManager.GetActiveScene().name;
         SceneFader.Instance.FadeToScene(currentSceneName);
     }

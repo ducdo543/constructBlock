@@ -17,6 +17,7 @@ public class LoseUIController : MonoBehaviour
     }
     public IEnumerator ElementsFadeIn()
     {
+        TimeManager.Instance.RequestInScenePause();
         loseCanvasGroup.alpha = 0f;
         failTextRect.localScale = Vector3.zero;
 
@@ -39,7 +40,7 @@ public class LoseUIController : MonoBehaviour
         StartCoroutine(ElementsFadeIn());
         yield return new WaitForSecondsRealtime(delayBeforeRetryLevel);
 
-
+        TimeManager.Instance.ReleaseInScenePause();
         UIManager.Instance.RetryLevel();
     }
     

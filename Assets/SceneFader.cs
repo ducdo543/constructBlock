@@ -106,7 +106,7 @@ public class SceneFader : MonoBehaviour
         fadeImage.DOFade(0f, fadeTime).SetUpdate(true);
         yield return null; // wait a frame to ensure fadeImage start fading because DOTween is doing thing in the next frame
         yield return new WaitForSecondsRealtime(fadeTime);
-        Time.timeScale = 1f;
+        TimeManager.Instance.ReleaseAllInScenePauses();
         gameObject.SetActive(false);
     }
 }

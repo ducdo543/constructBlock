@@ -50,6 +50,7 @@ public class WinUIController : MonoBehaviour
 
     private IEnumerator ShowWinSequence()
     {
+        TimeManager.Instance.RequestInScenePause();
         winUIElements.SetActive(false);
         confettiLeft.SetActive(true);
         confettiRight.SetActive(true);
@@ -69,7 +70,7 @@ public class WinUIController : MonoBehaviour
     // button function
     public void NextLevel()
     {
-        Time.timeScale = 1f;
+        TimeManager.Instance.ReleaseAllInScenePauses();
         int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
         UnityEngine.SceneManagement.SceneManager.LoadScene(currentSceneIndex + 1);
         

@@ -46,7 +46,7 @@ public class UIManager : MonoBehaviour
     {
 
         // reload the current scene
-        Time.timeScale = 0f;
+        TimeManager.Instance.RequestInScenePause();
         string currentSceneName = SceneManager.GetActiveScene().name;
         SceneFader.Instance.FadeToScene(currentSceneName);
     }

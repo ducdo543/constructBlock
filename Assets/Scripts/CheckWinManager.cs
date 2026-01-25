@@ -60,7 +60,6 @@ public class CheckWinManager : MonoBehaviour
         // After checking, determine win status
         if ((isWin) && (!flag_won))
         {
-            Time.timeScale = 0f;
             UIManager.Instance.CallWinUI();
             flag_won = true;
 
@@ -75,7 +74,6 @@ public class CheckWinManager : MonoBehaviour
         CheckLose();
         if ((isLose) && (!flag_lost))
         {
-            Time.timeScale = 0f;
             UIManager.Instance.CallLoseUI();
             flag_lost = true;
 

@@ -14,8 +14,8 @@ public class IncisorUIController : MonoBehaviour
     {
         gameObject.SetActive(true);
 
-        // pause game 
-        Time.timeScale = 0f;
+        // regist cross-scene pause 
+        TimeManager.Instance.RequestCrossScenePause();
 
         incisorCanvasGroup.alpha = 0f;
         panelRect.anchoredPosition = new Vector2(0, -1000);
@@ -36,7 +36,7 @@ public class IncisorUIController : MonoBehaviour
             .OnComplete(() =>
             {
                 gameObject.SetActive(false);
-                Time.timeScale = 1f;
+                TimeManager.Instance.ReleaseCrossScenePause();
             });
     }
 }
