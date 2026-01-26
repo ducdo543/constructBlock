@@ -47,7 +47,7 @@ public static class SceneLoader
 
     public static void LoadSceneCustom(string newSceneName)
     {
-        // get currentScene if it's not set
+        // get currentScene if it's not assigned
         if (!currentScene.IsValid())
         {
             currentScene = SceneManager.GetActiveScene();

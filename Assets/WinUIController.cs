@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
+using System.Text.RegularExpressions;
 
 public class WinUIController : MonoBehaviour
 {
@@ -71,9 +72,24 @@ public class WinUIController : MonoBehaviour
     public void NextLevel()
     {
         TimeManager.Instance.ReleaseAllInScenePauses();
-        int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
-        UnityEngine.SceneManagement.SceneManager.LoadScene(currentSceneIndex + 1);
-        
+        //int currentSceneIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+        //SceneLoader.LoadSceneCustom("Level" + (currentSceneIndex + 1).ToString("D2"));
+
+        string currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        Match match = Regex.Match(currentSceneName, @"\d+$");
+
+        if (match.Success)
+        {
+            int currentLevelNumber = int.Parse(match.Value);
+            int nextLevelNumber = currentLevelNumber + 1;
+            string nextSceneName = "Level" + nextLevelNumber;
+            SceneLoader.LoadSceneCustom(nextSceneName);
+        }
+        else
+        {
+            Debug.LogError("Current scene name does not contain a level number.");
+        }
+
     }
 }
 
