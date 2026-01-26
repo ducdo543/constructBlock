@@ -264,6 +264,8 @@ GameObject:
   - component: {fileID: 7161379815634091321}
   - component: {fileID: 7520638735684344218}
   - component: {fileID: 8446044087430899635}
+  - component: {fileID: 2832057225813807158}
+  - component: {fileID: 7113013825217822758}
   m_Layer: 0
   m_Name: TriangleObtuse
   m_TagString: Untagged
@@ -318,6 +320,7 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 5200ba8321211734f8f312372c717f96, type: 2}
+  - {fileID: 2100000, guid: 2bcaabffc4bcc3e4ea0a8093b1f37935, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -416,6 +419,30 @@ MonoBehaviour:
   launchPower: 10
   trajectoryPreview: {fileID: 1855082641275891477}
   circle: {fileID: 4021654238548628362}
+--- !u!114 &2832057225813807158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1921607134372290289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 632fcc127546cab47afd7f44f9e01ece, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7113013825217822758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1921607134372290289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67aee0d08d658034fb2da9f71dd640bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2967962521587859525
 GameObject:
   m_ObjectHideFlags: 0
