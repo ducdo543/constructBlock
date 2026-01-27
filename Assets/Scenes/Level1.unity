@@ -392,6 +392,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sphere_Blue_Clickable Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 5007586756426375782, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5168596332664392206, guid: 64b5577faa316db4e97ca6d5d7cbdfea,
         type: 3}
       propertyPath: m_TranslationAtRest.x
