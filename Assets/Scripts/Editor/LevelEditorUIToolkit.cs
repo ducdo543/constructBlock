@@ -167,10 +167,13 @@ public class LevelEditorUIToolkit : EditorWindow
     {
         GameObject parent = new GameObject("LevelGrid", typeof(RectTransform));
         RectTransform parentRT = parent.GetComponent<RectTransform>();
-        parentRT.anchorMin = new Vector2(0.5f, 0.5f);
-        parentRT.anchorMax = new Vector2(0.5f, 0.5f);
+        parentRT.anchorMin = Vector2.zero;   // (0,0) bottom-left
+        parentRT.anchorMax = Vector2.one;    // (1,1) top-right
         parentRT.pivot = new Vector2(0.5f, 0.5f);
-        parentRT.anchoredPosition = Vector2.zero;
+        // when using stretch anchors, use offsets instead of anchoredPosition
+        parentRT.offsetMin = Vector2.zero;   // left/bottom = 0
+        parentRT.offsetMax = Vector2.zero;   // right/top = 0
+
 
         // temp number of start level
         int tempStartLevel = startLevel;
