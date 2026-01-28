@@ -844,6 +844,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100668447}
   - component: {fileID: 100668448}
+  - component: {fileID: 100668449}
   m_Layer: 0
   m_Name: LevelGrid (3)
   m_TagString: Untagged
@@ -937,6 +938,19 @@ MonoBehaviour:
   - {fileID: 1425955078}
   - {fileID: 1955844287}
   - {fileID: 952389252}
+--- !u!114 &100668449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100668446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92aad8da9a36fb543ba01411aa4b9acd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rt: {fileID: 100668447}
 --- !u!1001 &102072212
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4679,6 +4693,7 @@ GameObject:
   m_Component:
   - component: {fileID: 579838870}
   - component: {fileID: 579838871}
+  - component: {fileID: 579838872}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -4703,10 +4718,10 @@ RectTransform:
   - {fileID: 100668447}
   m_Father: {fileID: 1879641129}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -959.9999, y: 532}
-  m_SizeDelta: {x: 3840, y: 1064}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: -1612.8, y: 0}
+  m_SizeDelta: {x: 3840, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &579838871
 MonoBehaviour:
@@ -4734,6 +4749,18 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &579838872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579838869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d2f8a8ba7647c3419a783603cc9d30f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &589576788
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7548,6 +7575,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1007360796}
   - component: {fileID: 1007360797}
+  - component: {fileID: 1007360798}
   m_Layer: 0
   m_Name: LevelGrid (2)
   m_TagString: Untagged
@@ -7641,6 +7669,19 @@ MonoBehaviour:
   - {fileID: 519086964}
   - {fileID: 1099669233}
   - {fileID: 1193182745}
+--- !u!114 &1007360798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007360795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92aad8da9a36fb543ba01411aa4b9acd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rt: {fileID: 1007360796}
 --- !u!1001 &1013711726
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14244,8 +14285,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 462181944}
   m_HandleRect: {fileID: 462181943}
   m_Direction: 0
-  m_Value: -0.00000006357829
-  m_Size: 0.49785104
+  m_Value: 0.34000003
+  m_Size: 0.5
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -14263,7 +14304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.60321105, g: 0.6194735, b: 0.93207544, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
