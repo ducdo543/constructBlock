@@ -86,14 +86,14 @@ public class LevelEditorUIToolkit : EditorWindow
         levelMenuCanvasField.objectType = typeof(GameObject);
         root.Add(levelMenuCanvasField);
             // looking for a GameObject LevelMenuCanvas
-        GameObject levelMenuCanvasGO = GameObject.Find("LevelMenuCanvas");
+        GameObject levelMenuCanvasGO = GameObject.Find("LevelMenuContent");
         if (levelMenuCanvasGO != null)
         {
             levelMenuCanvasField.SetValueWithoutNotify(levelMenuCanvasGO);
         }
         else
         {
-            Debug.LogWarning("Couldn't find GameObject LevelMenuCanvas in the scene.");
+            Debug.LogWarning("Couldn't find GameObject LevelMenuContent in the scene.");
         }
 
 
@@ -170,9 +170,11 @@ public class LevelEditorUIToolkit : EditorWindow
         parentRT.anchorMin = Vector2.zero;   // (0,0) bottom-left
         parentRT.anchorMax = Vector2.one;    // (1,1) top-right
         parentRT.pivot = new Vector2(0.5f, 0.5f);
-        // when using stretch anchors, use offsets instead of anchoredPosition
-        parentRT.offsetMin = Vector2.zero;   // left/bottom = 0
-        parentRT.offsetMax = Vector2.zero;   // right/top = 0
+        // when putting LevelGrid under HorizontalLayoutGroup, set sizeDelta as canvas size
+        Canvas canvas = FindObjectOfType<Canvas>();
+        RectTransform canvasRT = canvas.GetComponent<RectTransform>();
+        parentRT.sizeDelta = new Vector2(canvasRT.rect.width, canvasRT.rect.height);
+
 
 
         // temp number of start level

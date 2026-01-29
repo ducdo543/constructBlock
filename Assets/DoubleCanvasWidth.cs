@@ -9,7 +9,6 @@ public class DoubleCanvasWidth : MonoBehaviour
 
     private void OnRectTransformDimensionsChange()
     {
-        Debug.Log("OnRectTransformDimensionsChange change width for both parent and children called in DoubleCanvasWidth");
         Apply();
         ApplyForChildren();
     }
@@ -19,7 +18,10 @@ public class DoubleCanvasWidth : MonoBehaviour
         var canvas = GetComponentInParent<Canvas>();
         var canvasRT = canvas.GetComponent<RectTransform>();
 
+
         rt = GetComponent<RectTransform>();
+
+        Debug.Log($"{rt.name} call OnRectTransformDimensionsChange");
         float w = canvasRT.rect.width;
 
         rt.sizeDelta = new Vector2(w * 2, rt.sizeDelta.y);
@@ -33,6 +35,8 @@ public class DoubleCanvasWidth : MonoBehaviour
             var childRT = child.GetComponent<RectTransform>();
             if (childRT != null)
             {
+                Debug.Log($"{childRT.name} call OnRectTransformDimensionsChange");
+
                 var canvas = GetComponentInParent<Canvas>();
                 var canvasRT = canvas.GetComponent<RectTransform>();
 
