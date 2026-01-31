@@ -1,21 +1,40 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class LevelGridController : MonoBehaviour
+public class LevelMenuController : MonoBehaviour
 {
     public int currentLevel = 1;
     public int previousLevel = 0;
     private bool shouldDelay = false;
-    [SerializeField] private Button[] levelButtons;
+    [SerializeField] private List<Button> levelButtons;
     private Color greyColor = new Color32(101, 101, 101, 255);
 
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        // clear levelButtons array
+        levelButtons = new List<Button>();
+        // Getting buttons from children
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            Transform levelGrid = transform.GetChild(i);
+            // Getting buttons from children
+            Button[] levelButtonsInEachGrid = levelGrid.GetComponentsInChildren<Button>();
+            levelButtons.AddRange(levelButtonsInEachGrid);
+        }
+    }
+
+#endif
     private void Awake()
     {
+
+        // setting flashing, setting interactable or non-interactable for buttons
         shouldDelay = (currentLevel != previousLevel);
 
-        for (int i = 0; i < levelButtons.Length; i++)
+        for (int i = 0; i < levelButtons.Count; i++)
         {
             Button btn = levelButtons[i];
             NumberOfLevel btnNumberInstance = btn.GetComponent<NumberOfLevel>();
