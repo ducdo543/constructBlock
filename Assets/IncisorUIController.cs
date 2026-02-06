@@ -38,5 +38,8 @@ public class IncisorUIController : MonoBehaviour
                 gameObject.SetActive(false);
                 TimeManager.Instance.ReleaseCrossScenePause();
             });
+
+        // set all buttons non-interactable in panel
+        panelCanvasGroup.interactable = false;
     }
 }
