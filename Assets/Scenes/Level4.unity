@@ -1065,12 +1065,12 @@ PrefabInstance:
         type: 3}
       propertyPath: hintObjTransfs.Array.data[0]
       value: 
-      objectReference: {fileID: 1123549116014376136}
+      objectReference: {fileID: 269900996717745459}
     - target: {fileID: 774489962242685308, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
         type: 3}
       propertyPath: hintObjTransfs.Array.data[1]
       value: 
-      objectReference: {fileID: 269900996717745459}
+      objectReference: {fileID: 1123549116014376136}
     - target: {fileID: 5085761869148105122, guid: 2484a5740b7e41e4493f40b0d2d32ebe,
         type: 3}
       propertyPath: m_Pivot.x
