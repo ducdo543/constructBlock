@@ -11,7 +11,6 @@ public class UIFadeGroup : MonoBehaviour
     {
         canvasGroup.alpha = 0f;
         canvasGroup.interactable = false;
-        canvasGroup.blocksRaycasts = false;
 
         float elapsed = 0f;
 
@@ -24,7 +23,6 @@ public class UIFadeGroup : MonoBehaviour
 
         canvasGroup.alpha = 1f;
         canvasGroup.interactable = true;
-        canvasGroup.blocksRaycasts = true;
 
     }
 }

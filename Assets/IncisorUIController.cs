@@ -18,7 +18,7 @@ public class IncisorUIController : MonoBehaviour
         TimeManager.Instance.RequestCrossScenePause();
 
         incisorCanvasGroup.alpha = 0f;
-        panelRect.anchoredPosition = new Vector2(0, -1000);
+        panelRect.anchoredPosition = new Vector2(0, -1000); // -1000 is pixel value in Canvas; not in world space
         panelCanvasGroup.interactable = false;
 
         panelRect.DOAnchorPos(Vector2.zero, fadeTime).SetEase(Ease.OutElastic).SetUpdate(true)
@@ -31,7 +31,7 @@ public class IncisorUIController : MonoBehaviour
 
     public void ElementsFadeOut()
     {
-        panelRect.DOAnchorPos(new Vector2(0, -1000), fadeTime).SetEase(Ease.InOutQuint).SetUpdate(true);
+        panelRect.DOAnchorPos(new Vector2(0, -1000), fadeTime).SetEase(Ease.InOutQuint).SetUpdate(true); // -1000 is pixel value in Canvas; not in world space
         incisorCanvasGroup.DOFade(0f, fadeTime).SetUpdate(true)
             .OnComplete(() =>
             {
