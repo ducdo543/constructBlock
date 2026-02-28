@@ -3624,7 +3624,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1080, y: 1920}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &570134328
 PrefabInstance:
@@ -3792,7 +3792,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 2160, y: 0}
+  m_SizeDelta: {x: 3840, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &579838871
 MonoBehaviour:
@@ -3844,8 +3844,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 278ed033150a8e048acba47658cd5c68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentLevel: 5
-  previousLevel: 5
+  currentLevel: 6
+  previousLevel: 6
   levelButtons:
   - {fileID: 60492584}
   - {fileID: 2054184421}
@@ -8980,7 +8980,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1525181046}
-  - component: {fileID: 1525181047}
   m_Layer: 0
   m_Name: LevelGrid
   m_TagString: Untagged
@@ -9031,49 +9030,8 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1080, y: 1920}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1525181047
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1525181045}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 278ed033150a8e048acba47658cd5c68, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  currentLevel: 5
-  previousLevel: 5
-  levelButtons:
-  - {fileID: 60492584}
-  - {fileID: 2054184421}
-  - {fileID: 2115866519}
-  - {fileID: 149966844}
-  - {fileID: 1934379022}
-  - {fileID: 193525696}
-  - {fileID: 115286078}
-  - {fileID: 239824247}
-  - {fileID: 1678865286}
-  - {fileID: 464275312}
-  - {fileID: 667087033}
-  - {fileID: 290063306}
-  - {fileID: 515221497}
-  - {fileID: 1557805606}
-  - {fileID: 983763569}
-  - {fileID: 1413147915}
-  - {fileID: 627225477}
-  - {fileID: 640245929}
-  - {fileID: 669512237}
-  - {fileID: 1496316034}
-  - {fileID: 1108765997}
-  - {fileID: 783748201}
-  - {fileID: 1583228273}
-  - {fileID: 44527942}
-  - {fileID: 1881052908}
-  - {fileID: 2132816366}
 --- !u!1001 &1532855271
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12029,7 +11987,7 @@ GameObject:
   - component: {fileID: 2027093988}
   - component: {fileID: 2027093989}
   m_Layer: 0
-  m_Name: LevelGrid
+  m_Name: LevelGrid (discarded)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12092,8 +12050,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 278ed033150a8e048acba47658cd5c68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentLevel: 5
-  previousLevel: 5
+  currentLevel: 7
+  previousLevel: 7
   levelButtons:
   - {fileID: 1379032704}
   - {fileID: 1504216255}

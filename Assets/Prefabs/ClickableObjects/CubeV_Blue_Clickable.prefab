@@ -8,10 +8,20 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1923401111086030890, guid: d64df2fa604f94248805a8b987be7575,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4782446701366655925, guid: d64df2fa604f94248805a8b987be7575,
         type: 3}
       propertyPath: m_Name
-      value: Clickable_CubeV
+      value: CubeV_Blue_Clickable
+      objectReference: {fileID: 0}
+    - target: {fileID: 5690261517875186278, guid: d64df2fa604f94248805a8b987be7575,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7997760752044545044, guid: d64df2fa604f94248805a8b987be7575,
         type: 3}
