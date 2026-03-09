@@ -13,8 +13,12 @@ public class TextNumberButtonUpdate : MonoBehaviour
 
     [SerializeField] private Text textNumberRemain;
 
+    private CanvasGroup canvasGroup;
     void Start()
     {
+        // get canvas group
+        canvasGroup = GetComponent<CanvasGroup>();
+
         // checking if hintUI can be started
         if (HintUIController.canStartHint)
         {
@@ -31,7 +35,6 @@ public class TextNumberButtonUpdate : MonoBehaviour
         if (limitedUseSO.GetNumberOfLimitedUsesRemain() <= 0)
         {
             // disable canvas group to make the button semi-transparent and non-interactable
-            CanvasGroup canvasGroup = GetComponent<CanvasGroup>();
             if (canvasGroup != null)
             {
                 canvasGroup.alpha = 0.8f;
@@ -51,6 +54,18 @@ public class TextNumberButtonUpdate : MonoBehaviour
     {
         limitedUseSO.Plus();
         UpdateNumberRemainUI();
+        CheckingToActivateInteractable();
     }    
 
+    private void CheckingToActivateInteractable()
+    {
+        if ((!canvasGroup.interactable) && (limitedUseSO.GetNumberOfLimitedUsesRemain() > 0))
+        {
+            if (canvasGroup != null)
+            {
+                canvasGroup.alpha = 1f;
+                canvasGroup.interactable = true;
+            }
+        }
+    }    
 }
