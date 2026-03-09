@@ -5,11 +5,23 @@ using UnityEngine;
 
 public class InGameUIController : MonoBehaviour
 {
-    
+    [SerializeField] private GameObject HintButton;
+    private TextNumberButtonUpdate textNumberButtonUpdate;
+
+    private void Start()
+    {
+        textNumberButtonUpdate = HintButton.GetComponent<TextNumberButtonUpdate>();
+    }
+
     //button function
     public void ToLevelSelectionMenu()
     {
         //UnityEngine.SceneManagement.SceneManager.LoadScene("LevelSelectionMenu");
         SceneLoader.LoadSceneCustom("LevelSelectionMenu");
     }
+
+    public void ShowRewardedAd()
+    {
+        AdmobAdsScript.Instance.ShowRewardedAd(textNumberButtonUpdate.PlusNumberData);
+    }    
 }

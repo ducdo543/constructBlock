@@ -40,11 +40,17 @@ public class TextNumberButtonUpdate : MonoBehaviour
         }
     }
 
-    public void UpdateNumberRemainUI()
+    private void UpdateNumberRemainUI()
     {
         int numberRemain = limitedUseSO.GetNumberOfLimitedUsesRemain();
         textNumberRemain.text = numberRemain.ToString();
 
     }
+
+    public void PlusNumberData()
+    {
+        limitedUseSO.Plus();
+        UpdateNumberRemainUI();
+    }    
 
 }

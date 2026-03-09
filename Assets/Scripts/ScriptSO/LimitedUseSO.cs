@@ -21,9 +21,14 @@ public class LimitedUseSO : ScriptableObject
         return numberOfLimitedUsesRemain;
     }
 
-    public void Consume()
+    internal void Consume()
     {
         numberOfLimitedUsesRemain = Mathf.Max(0, numberOfLimitedUsesRemain - 1);
+    }
+
+    internal void Plus()
+    {
+        numberOfLimitedUsesRemain = numberOfLimitedUsesRemain + 1;
     }
 
 }
