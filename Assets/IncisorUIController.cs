@@ -12,6 +12,10 @@ public class IncisorUIController : MonoBehaviour
 
     public void ElementsFadeIn()
     {
+        // play sound effect
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.NormalTap);
+
+
         gameObject.SetActive(true);
 
         // regist cross-scene pause 
@@ -31,6 +35,9 @@ public class IncisorUIController : MonoBehaviour
 
     public void ElementsFadeOut()
     {
+        // play sound effect
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.Close);
+
         panelRect.DOAnchorPos(new Vector2(0, -1000), fadeTime).SetEase(Ease.InOutQuint).SetUpdate(true); // -1000 is pixel value in Canvas; not in world space
         incisorCanvasGroup.DOFade(0f, fadeTime).SetUpdate(true)
             .OnComplete(() =>

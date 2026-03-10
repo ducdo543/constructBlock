@@ -37,6 +37,9 @@ public class LoseUIController : MonoBehaviour
     
     private IEnumerator ShowLoseSequence()
     {
+        // play sound effect for losing
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.Lose);
+
         StartCoroutine(ElementsFadeIn());
         yield return new WaitForSecondsRealtime(delayBeforeRetryLevel);
 

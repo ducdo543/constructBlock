@@ -51,6 +51,9 @@ public class WinUIController : MonoBehaviour
 
     private IEnumerator ShowWinSequence()
     {
+        // play sound effect for winning
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.ConfettiPop);
+
         TimeManager.Instance.RequestInScenePause();
         winUIElements.SetActive(false);
         confettiLeft.SetActive(true);

@@ -19,6 +19,9 @@ public class GhostClick : MonoBehaviour, IPointerClickHandler
 
         // hint UI
         UIManager.Instance.ShowHintForNextObj();
+
+        // play sound effect
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.NormalTap);
     }
 }
     

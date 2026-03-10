@@ -792,9 +792,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   musicSource: {fileID: 2026181063}
-  SFXSource: {fileID: 304363234}
-  backgroundCLip: {fileID: 0}
-  touchWallClip: {fileID: 0}
+  musicDatas:
+  - Type: 0
+    Clips:
+    - {fileID: 8300000, guid: b13d10549c57fd145a8f6bada32f03e1, type: 3}
+  soundSource: {fileID: 304363234}
+  soundDatas:
+  - Type: 0
+    Clips:
+    - {fileID: 8300000, guid: a5bf448422b521e41bfee2cbd39cb05d, type: 3}
+  - Type: 1
+    Clips:
+    - {fileID: 8300000, guid: a5bf448422b521e41bfee2cbd39cb05d, type: 3}
+  - Type: 2
+    Clips:
+    - {fileID: 8300000, guid: 6870c46745edc8746b089d36837aa1cf, type: 3}
+  - Type: 3
+    Clips:
+    - {fileID: 8300000, guid: b3ed08b4a6096cb4fb07cf667c4e3223, type: 3}
+  - Type: 4
+    Clips:
+    - {fileID: 8300000, guid: 40b1cc0d9b5415940bdc78c27fced897, type: 3}
+  - Type: 5
+    Clips:
+    - {fileID: 8300000, guid: 01a36a963cbee7a44896483340e2d420, type: 3}
+  - Type: 6
+    Clips:
+    - {fileID: 8300000, guid: a0b56e9a6a2fa564a8910e93936fb4fb, type: 3}
 --- !u!4 &728751385
 Transform:
   m_ObjectHideFlags: 0

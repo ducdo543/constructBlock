@@ -50,4 +50,10 @@ public class UIManager : MonoBehaviour
         string currentSceneName = SceneManager.GetActiveScene().name;
         SceneFader.Instance.FadeToScene(currentSceneName);
     }
+
+    //play sound effect for button click
+    public void PlayButtonClickSound()
+    {
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.NormalTap);
+    }
 }

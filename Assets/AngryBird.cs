@@ -78,6 +78,9 @@ public class AngryBird : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoin
         circle.OnDisable();
 
         UIManager.Instance.ShowHintForNextObj();
+
+        // play launch sound
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.Shooting);
     }
 
     private Vector3 GetMouseWorldPos(PointerEventData eventData)

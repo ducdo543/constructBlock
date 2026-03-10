@@ -19,6 +19,9 @@ public class UITypeWriterEffect : MonoBehaviour
         );
     public IEnumerator TypeWriterEffect()
     {
+        // play sound effect for typewriter
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.Typing);
+
         fullText = winMesseges[Random.Range(0, winMesseges.Count)];
         tmp.text = fullText;
         tmp.maxVisibleCharacters = 0;

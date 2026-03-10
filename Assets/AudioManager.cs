@@ -27,13 +27,39 @@ public class AudioManager : MonoBehaviour
         
     }
 
+    private void Start()
+    {
+        PlayMusic(MusicType.Gameplay);
+    }
+
+
+    private void PlayMusic(MusicType type)
+    {
+        MusicData musicData = musicDatas.Find(m => m.Type == type);
+        if (musicData.Clips.Count > 0)
+        {
+            musicSource.clip = musicData.GetRandomAudioClip();
+            musicSource.Play();
+        }
+
+    }    
+
+    public void PlaySound(SoundType type)
+    {
+        SoundData soundData = soundDatas.Find(s => s.Type == type);
+        if (soundData.Clips.Count > 0)
+        {
+            soundSource.PlayOneShot(soundData.GetRandomAudioClip());
+        }
+    }
+
     [Serializable]
     public struct MusicData
     {
         public MusicType Type;
         public List<AudioClip> Clips;
 
-        private AudioClip GetRandomAudioClip()
+        public AudioClip GetRandomAudioClip()
         {
             if (Clips.Count == 0)
             {
@@ -64,6 +90,10 @@ public class AudioManager : MonoBehaviour
         NormalTap,
         Shooting,
         Transition,
+        ConfettiPop,
+        Typing,
+        Close,
+        Lose,
     }    
 
     public enum MusicType
