@@ -1,7 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
+using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class AudioManager : MonoBehaviour
     [Header("SFX")]
     [SerializeField] private AudioSource soundSource;
     [SerializeField] private List<SoundData> soundDatas;
+
+    [Header("AudioMixer")]
+    [SerializeField] private AudioMixer myMixer;
 
     public static AudioManager Instance;
     private void Awake()
@@ -51,6 +55,18 @@ public class AudioManager : MonoBehaviour
         {
             soundSource.PlayOneShot(soundData.GetRandomAudioClip());
         }
+    }
+
+    public void SetMusicVolume(float volume)
+    {
+        myMixer.SetFloat("music", Mathf.Log10(volume) * 20);
+        PlayerPrefs.SetFloat("MusicVolume", volume);
+    }
+
+    public void SetSFXVolume(float volume)
+    {
+        myMixer.SetFloat("sfx", Mathf.Log10(volume) * 20);
+        PlayerPrefs.SetFloat("SFXVolume", volume);
     }
 
     [Serializable]

@@ -16,7 +16,7 @@ public class IncisorUIController : MonoBehaviour
         AudioManager.Instance.PlaySound(AudioManager.SoundType.NormalTap);
 
 
-        gameObject.SetActive(true);
+        SetActiveAllChildren();
 
         // regist cross-scene pause 
         TimeManager.Instance.RequestCrossScenePause();
@@ -42,11 +42,27 @@ public class IncisorUIController : MonoBehaviour
         incisorCanvasGroup.DOFade(0f, fadeTime).SetUpdate(true)
             .OnComplete(() =>
             {
-                gameObject.SetActive(false);
+                DeActivateAllChildren();
                 TimeManager.Instance.ReleaseCrossScenePause();
             });
 
         // set all buttons non-interactable in panel
         panelCanvasGroup.interactable = false;
     }
+
+    private void SetActiveAllChildren()
+    {
+        foreach (Transform child in transform)
+        {
+            child.gameObject.SetActive(true);
+        }
+    }
+
+    private void DeActivateAllChildren()
+    {
+        foreach (Transform child in transform)
+        {
+            child.gameObject.SetActive(false);
+        }
+    }    
 }

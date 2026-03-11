@@ -1,5 +1,21 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!244 &-5815925541047634374
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: fe6c9029685005d4786f2d87d329f2a1
+  m_EffectName: Highpass Simple
+  m_MixLevel: 82f10779b61aafd4984cd39a4cf50401
+  m_Parameters:
+  - m_ParameterName: Cutoff freq
+    m_GUID: fee6cf562ab9a3b4ea4b7bfe0cd17d1d
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &-1105684174538545077
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -32,6 +48,8 @@ AudioMixerController:
   m_ExposedParameters:
   - guid: 5957abaaca7de084d9eeeb66efd781b2
     name: music
+  - guid: 4167863cf5d257c4e856cd1dabbeef18
+    name: sfx
   m_AudioMixerGroupViews:
   - guids:
     - e9af25945bf0b6e469ca5474f9860b8c

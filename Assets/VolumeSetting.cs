@@ -6,19 +6,43 @@ using UnityEngine;
 
 public class VolumeSetting : MonoBehaviour
 {
-    [SerializeField] private AudioMixer myMixer;
     [SerializeField] private Slider musicSlider;
+    [SerializeField] private Slider SFXSlider;
 
     public void Start()
     {
-        //SetMusicVolume();
+        if (PlayerPrefs.HasKey("MusicVolume"))
+        {
+            LoadVolume();
+        }
+        else
+        {
+            SetMusicVolume();
+            SetSFXVolume();
+        }
     }
 
     public void SetMusicVolume()
     {
         float volume = musicSlider.value;
-        myMixer.SetFloat("music", Mathf.Log10(volume) * 20);
+        AudioManager.Instance.SetMusicVolume(volume);
 
     }   
+
+    public void SetSFXVolume()
+    {
+        float volume = SFXSlider.value;
+        AudioManager.Instance.SetSFXVolume(volume);
+    }    
+
+    private void LoadVolume()
+    {
+        musicSlider.value = PlayerPrefs.GetFloat("MusicVolume");
+        SFXSlider.value = PlayerPrefs.GetFloat("SFXVolume");
+
+        SetMusicVolume();
+        SetSFXVolume();
+
+    }    
     
 }
