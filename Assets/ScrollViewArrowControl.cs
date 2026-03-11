@@ -29,7 +29,10 @@ public class ScrollViewArrowControl : MonoBehaviour
         ScrollToPage(currentPage);
 
         UpdateArrowInteraction();
-    }    
+
+        // play sound effect for tapping arrow button
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.Close);
+    }
 
     public void PrevPage()
     {
@@ -37,7 +40,10 @@ public class ScrollViewArrowControl : MonoBehaviour
         ScrollToPage(currentPage);
 
         UpdateArrowInteraction();
-    }    
+
+        // play sound effect for tapping arrow button
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.Close);
+    }
 
     private void ScrollToPage(int page)
     {

@@ -11,5 +11,7 @@ public class LevelButtonController : MonoBehaviour
         string sceneName = "Level" + numberOfLevel.numberLevel.ToString();
         SceneLoader.LoadSceneCustom(sceneName);
 
+        // play sound effect
+        AudioManager.Instance.PlaySound(AudioManager.SoundType.NormalTap);
     }
 }
