@@ -30,9 +30,9 @@ public class LoadingScene : MonoBehaviour
         loadingBarFill.fillAmount = 0f;
 
         // Simulate loading time
-        yield return new WaitForSeconds(1f); 
+        yield return new WaitForSecondsRealtime(3f);
 
-        
+
         AsyncOperation op = SceneLoader.LoadFirstSceneCustom("Level1");
 
         while (!op.isDone)
