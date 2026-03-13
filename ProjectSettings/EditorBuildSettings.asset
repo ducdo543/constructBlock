@@ -9,9 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/PersistentScene.unity
     guid: 2dd920239e9be29438b7596df235dabe
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
     path: Assets/Scenes/LevelSelectionMenu.unity
     guid: 7580eec869417ad48a7a1e08b4694bf9
   - enabled: 1

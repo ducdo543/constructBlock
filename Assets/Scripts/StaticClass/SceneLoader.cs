@@ -53,6 +53,22 @@ public static class SceneLoader
             currentScene = SceneManager.GetActiveScene();
         }
 
+        // if current scene is PersistentScene, just load new scene additively and set it as active scene
+        if (currentScene.name == "PersistentScene")
+        {
+            SceneManager.LoadSceneAsync(newSceneName, LoadSceneMode.Additive)
+                .completed += (op) =>
+                {
+                    Scene newScene = SceneManager.GetSceneByName(newSceneName);
+                    // set new scene as active scene
+                    SceneManager.SetActiveScene(newScene);
+                    Debugger.LogAllLoadedScenes();
+                    // update current scene
+                    currentScene = newScene;
+                };
+            return;
+        }
+
         // set active scene to PersistentScene temporarily to avoid issues when unloading current scene
         SceneManager.SetActiveScene(SceneManager.GetSceneByName("PersistentScene"));
 
@@ -75,6 +91,24 @@ public static class SceneLoader
                         };
                 };
         }
+    }
+
+    public static AsyncOperation LoadFirstSceneCustom(string newSceneName)
+    {
+        // we are currently in PersistentScene, just load first scene additively and set it as active scene
+
+        // load first scene additively
+        var loadOp = SceneManager.LoadSceneAsync(newSceneName, LoadSceneMode.Additive);
+        loadOp.completed += (op) =>
+        {
+            Scene newScene = SceneManager.GetSceneByName(newSceneName);
+            // set new scene as active scene
+            SceneManager.SetActiveScene(newScene);
+            Debugger.LogAllLoadedScenes();
+            // update current scene
+            currentScene = newScene;
+        };
+        return loadOp;
     }
 }
 
