@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
+using Utilities;
 
 //[InitializeOnLoad]
 public static class PlayFromPersistentScene
