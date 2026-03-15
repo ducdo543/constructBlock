@@ -86,8 +86,9 @@ public class WinUIController : MonoBehaviour
         {
             int currentLevelNumber = int.Parse(match.Value);
             int nextLevelNumber = currentLevelNumber + 1;
-            string nextSceneName = "Level" + nextLevelNumber;
-            SceneLoader.LoadSceneCustom(nextSceneName);
+            string stringNextSceneID = "Level" + nextLevelNumber;
+            SceneID nextSceneID = (SceneID)System.Enum.Parse(typeof(SceneID), stringNextSceneID);
+            SceneLoader.LoadSceneCustom(nextSceneID);
         }
         else
         {

@@ -34,7 +34,7 @@ public class LoadingScene : MonoBehaviour
         yield return new WaitForSecondsRealtime(3f);
 
 
-        AsyncOperation op = SceneLoader.LoadFirstSceneCustom("Level1");
+        AsyncOperation op = SceneLoader.LoadFirstSceneCustom(SceneID.Level1);
 
         while (!op.isDone)
         {

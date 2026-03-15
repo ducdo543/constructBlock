@@ -8,8 +8,9 @@ public class LevelButtonController : MonoBehaviour
 
     public void SwitchLevel()
     {
-        string sceneName = "Level" + numberOfLevel.numberLevel.ToString();
-        SceneLoader.LoadSceneCustom(sceneName);
+        string stringSceneID = "Level" + numberOfLevel.numberLevel.ToString();
+        SceneID sceneID = (SceneID)System.Enum.Parse(typeof(SceneID), stringSceneID);
+        SceneLoader.LoadSceneCustom(sceneID);
 
         // play sound effect
         AudioManager.Instance.PlaySound(AudioManager.SoundType.NormalTap);

@@ -18,7 +18,7 @@ public class InGameUIController : MonoBehaviour
     public void ToLevelSelectionMenu()
     {
         //UnityEngine.SceneManagement.SceneManager.LoadScene("LevelSelectionMenu");
-        SceneLoader.LoadSceneCustom("LevelSelectionMenu");
+        SceneLoader.LoadSceneCustom(SceneID.LevelSelectionMenu);
     }
 
     public void ShowRewardedAd()
