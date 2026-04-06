@@ -22,6 +22,9 @@ public class HintUIController : MonoBehaviour
     private Sequence hintSequence = null;
     //[SerializeField] private OutlineHint outlineHint;
 
+    // offset multiplier for hint finger position, can be adjusted in inspector
+    [SerializeField] private Vector2 offSetMultiplier = new Vector2(0.5f, 0.5f);
+
     private void Awake()
     {
 
@@ -112,8 +115,8 @@ public class HintUIController : MonoBehaviour
             hintFingerRect.anchoredPosition = localPos;
 
             // offset for finger
-            Vector2 halfSize = hintFingerRect.rect.size * 0.5f;
-            hintFingerRect.anchoredPosition += new Vector2(halfSize.x, -halfSize.y);
+            Vector2 offSet = hintFingerRect.rect.size * offSetMultiplier;
+            hintFingerRect.anchoredPosition += new Vector2(offSet.x, -offSet.y);
 
             // Get the new OutlineHint component
             outlineCurrent = hintObjTransfs[currentHintIndex].GetComponent<OutlineHint>();
